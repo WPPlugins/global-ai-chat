@@ -1,0 +1,826 @@
+# Copyright (C) 2026 Global AI
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Global AI Chat 3.6.7\n"
+"Report-Msgid-Bugs-To: https://globalai.software/\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Claude Code\n"
+
+#. Plugin Name of the plugin
+msgid "Global AI Chat"
+msgstr "Global AI Chat"
+
+#. Description of the plugin
+msgid "Chat com IA para o seu site WordPress. Configure o agente, modelo, aparência e base de conhecimento."
+msgstr "Chat con IA para tu sitio WordPress. Configura el agente, modelo, apariencia y base de conocimiento."
+
+#. Author of the plugin
+msgid "Global AI"
+msgstr "Global AI"
+
+#. Author URI of the plugin
+msgid "https://globalai.software/"
+msgstr "https://globalai.software/"
+
+msgid "Chat ainda nao configurado (chave OpenAI necessaria)."
+msgstr "Chat aún no configurado (se requiere clave de API de OpenAI)."
+
+msgid "Chat com IA no seu site."
+msgstr "Chat con IA en tu sitio."
+
+msgid "Conteudo"
+msgstr "Contenido"
+
+msgid "Agente"
+msgstr "Agente"
+
+msgid "Editar Agente"
+msgstr "Editar agente"
+
+msgid "Agente nao encontrado."
+msgstr "Agente no encontrado."
+
+msgid "Configuracao"
+msgstr "Configuración"
+
+msgid "Prompt"
+msgstr "Prompt"
+
+msgid "Base de Conhecimento"
+msgstr "Base de conocimiento"
+
+msgid "Leads & Notificacoes"
+msgstr "Leads y notificaciones"
+
+msgid "SDR (Qualificacao de Leads)"
+msgstr "SDR (Cualificación de leads)"
+
+msgid "Suporte ao Cliente"
+msgstr "Soporte al cliente"
+
+msgid "FAQ (Perguntas Frequentes)"
+msgstr "FAQ (Preguntas frecuentes)"
+
+msgid "Personalizado (define-se a funcao)"
+msgstr "Personalizado (se define la función)"
+
+msgid "Voltar"
+msgstr "Volver"
+
+msgid "Criar Agente"
+msgstr "Crear agente"
+
+msgid "Guardar"
+msgstr "Guardar"
+
+msgid "Chat Ativo"
+msgstr "Chat activo"
+
+msgid "Ativa ou desativa este agente no site."
+msgstr "Activa o desactiva este agente en el sitio."
+
+msgid "Nome do Agente *"
+msgstr "Nombre del agente *"
+
+msgid "Ex: SDR Vendas, FAQ Produtos"
+msgstr "Ej.: SDR Ventas, FAQ Productos"
+
+msgid "Tipo de Agente"
+msgstr "Tipo de agente"
+
+msgid "Modelo OpenAI"
+msgstr "Modelo OpenAI"
+
+msgid "Exibicao"
+msgstr "Visualización"
+
+msgid "Widget"
+msgstr "Widget"
+
+msgid "Estado"
+msgstr "Estado"
+
+msgid "Ativo"
+msgstr "Activo"
+
+msgid "Rascunho"
+msgstr "Borrador"
+
+msgid "Como e composto o prompt enviado a IA?"
+msgstr "¿Cómo se compone el prompt enviado a la IA?"
+
+msgid "O prompt final que a IA recebe e montado automaticamente juntando varios blocos pela seguinte ordem:"
+msgstr "El prompt final que recibe la IA se ensambla automáticamente uniendo varios bloques en el siguiente orden:"
+
+msgid "Base do agente"
+msgstr "Base del agente"
+
+msgid "comportamento geral conforme o Tipo de Agente escolhido na tab Configuracao (SDR, Suporte ou FAQ). Aplicado automaticamente."
+msgstr "comportamiento general según el Tipo de agente elegido en la pestaña Configuración (SDR, Soporte o FAQ). Se aplica automáticamente."
+
+msgid "Estilo e integridade"
+msgstr "Estilo e integridad"
+
+msgid "regras automaticas para respostas curtas e humanas, anti-alucinacao (nunca inventar dados) e uso correto da base de conhecimento. Aplicado sempre."
+msgstr "reglas automáticas para respuestas cortas y humanas, anti-alucinación (nunca inventar datos) y uso correcto de la base de conocimiento. Se aplica siempre."
+
+msgid "Prompt Personalizado"
+msgstr "Prompt personalizado"
+
+msgid "o texto que escrever no campo abaixo. Use para dar personalidade, contexto do negocio, instrucoes especificas, tom de voz, idioma, etc."
+msgstr "el texto que escribas en el campo de abajo. Úsalo para dar personalidad, contexto del negocio, instrucciones específicas, tono de voz, idioma, etc."
+
+msgid "Recolha de informacoes"
+msgstr "Recopilación de información"
+
+msgid "lista dos campos configurados na tab Leads & Notificacoes. A IA pede estes dados conversacionalmente."
+msgstr "lista de los campos configurados en la pestaña Leads y notificaciones. La IA solicita estos datos de forma conversacional."
+
+msgid "Pedido de contacto humano"
+msgstr "Solicitud de contacto humano"
+
+msgid "como detetar e responder quando o visitante pede uma pessoa real."
+msgstr "cómo detectar y responder cuando el visitante solicita hablar con una persona real."
+
+msgid "Notificacoes por email"
+msgstr "Notificaciones por correo electrónico"
+
+msgid "criterios configurados em Leads (\"Enviar Email Quando...\"). A IA deteta e dispara automaticamente."
+msgstr "criterios configurados en Leads (\"Enviar email cuando...\"). La IA los detecta y los dispara automáticamente."
+
+msgid "Dica:"
+msgstr "Consejo:"
+
+msgid "Use o Prompt Personalizado para dar personalidade (ex: \"Fala como um barista simpatico\"), contexto do negocio (servicos, horarios, morada) e regras especificas. Nao precisa repetir instrucoes de recolha de dados ou notificacoes — isso e adicionado automaticamente a partir das outras tabs."
+msgstr "Usa el Prompt personalizado para dar personalidad (ej.: «Habla como un barista simpático»), contexto del negocio (servicios, horarios, dirección) y reglas específicas. No hace falta repetir instrucciones de recopilación de datos o notificaciones — eso se añade automáticamente desde las otras pestañas."
+
+msgid "Recomendacao"
+msgstr "Recomendación"
+
+msgid "prompts mais curtos produzem respostas mais fiaveis e seguem melhor as regras. Evite repetir instrucoes de recolha de dados, agendamento ou notificacoes — isso e adicionado automaticamente."
+msgstr "los prompts más cortos producen respuestas más fiables y siguen mejor las reglas. Evita repetir instrucciones de recopilación de datos, citas o notificaciones — eso se añade automáticamente."
+
+msgid "Tamanho ideal por idioma do prompt"
+msgstr "Tamaño ideal por idioma del prompt"
+
+msgid "caracteres"
+msgstr "caracteres"
+
+msgid "Instrucoes adicionais para o agente..."
+msgstr "Instrucciones adicionales para el agente..."
+
+msgid "Configura a tua chave OpenAI em Geral para activar o upload de documentos de treino."
+msgstr "Configura tu clave OpenAI en General para activar la carga de documentos de entrenamiento."
+
+msgid "Documentos de Treino"
+msgstr "Documentos de entrenamiento"
+
+#. translators: %d: number of uploaded documents
+#, php-format
+msgid "%d carregados"
+msgstr "%d cargados"
+
+#. translators: 1: number of uploaded documents, 2: max documents allowed
+#, php-format
+msgid "%1$d de %2$d"
+msgstr "%1$d de %2$d"
+
+msgid "Faca upload de documentos para treinar o agente de IA com informacoes personalizadas."
+msgstr "Sube documentos para entrenar al agente de IA con información personalizada."
+
+#. translators: %d: max documents allowed
+#, php-format
+msgid "Carrega ate %d documento(s) de treino para este agente."
+msgstr "Carga hasta %d documento(s) de entrenamiento para este agente."
+
+#. translators: 1: number of excess documents, 2: max documents allowed
+#, php-format
+msgid "%1$d documento(s) acima do limite (max %2$d)."
+msgstr "%1$d documento(s) por encima del límite (máx. %2$d)."
+
+msgid "Documento"
+msgstr "Documento"
+
+msgid "Tamanho"
+msgstr "Tamaño"
+
+msgid "Desconsiderado"
+msgstr "Descartado"
+
+msgid "Eliminar"
+msgstr "Eliminar"
+
+#. translators: %d: max documents allowed
+#. translators: %d: max documents
+#, php-format
+msgid "Limite de %d documento(s) atingido. Remove o existente para carregar outro."
+msgstr "Límite de %d documento(s) alcanzado. Elimina el existente para cargar otro."
+
+msgid "Arraste o ficheiro aqui ou clique para selecionar"
+msgstr "Arrastra el archivo aquí o haz clic para seleccionar"
+
+msgid "PDF, DOCX, TXT (max 20MB)"
+msgstr "PDF, DOCX, TXT (máx. 20 MB)"
+
+msgid "Recolha de Leads"
+msgstr "Captación de leads"
+
+msgid "O agente recolhe informacoes do visitante durante a conversa de forma natural."
+msgstr "El agente recopila información del visitante durante la conversación de forma natural."
+
+msgid "Informacoes a Recolher para Classificar como Lead"
+msgstr "Información a recopilar para clasificar como lead"
+
+msgid "O agente recolhe estes dados de forma conversacional. Quando todos forem obtidos o visitante e classificado como lead e os eventos associados sao disparados."
+msgstr "El agente recopila estos datos de forma conversacional. Cuando se obtienen todos, el visitante se clasifica como lead y se disparan los eventos asociados."
+
+msgid "Remover"
+msgstr "Eliminar"
+
+msgid "Sem permissoes."
+msgstr "Sin permisos."
+
+msgid "O nome do agente e obrigatorio."
+msgstr "El nombre del agente es obligatorio."
+
+msgid "Nenhum campo para guardar."
+msgstr "Ningún campo para guardar."
+
+msgid "Agente atualizado."
+msgstr "Agente actualizado."
+
+msgid "Global AI Chat — Conteudo Desatualizado"
+msgstr "Global AI Chat — Contenido desactualizado"
+
+#. translators: %1$d: number of outdated content items
+#, php-format
+msgid "Existem %1$d conteudo(s) com alteracoes nao sincronizadas. O agente de IA pode estar a fornecer informacoes incorretas aos visitantes."
+msgstr "Hay %1$d contenido(s) con cambios no sincronizados. El agente de IA puede estar proporcionando información incorrecta a los visitantes."
+
+msgid "Sincronize agora"
+msgstr "Sincronizar ahora"
+
+msgid "Configuracoes"
+msgstr "Ajustes"
+
+msgid "Campo padrao"
+msgstr "Campo predeterminado"
+
+msgid "Chave OpenAI invalida — formato nao reconhecido."
+msgstr "Clave OpenAI no válida — formato no reconocido."
+
+#. translators: %s: error message from the save handler
+#, php-format
+msgid "Erro ao guardar a chave OpenAI: %s"
+msgstr "Error al guardar la clave OpenAI: %s"
+
+msgid "erro desconhecido."
+msgstr "error desconocido."
+
+#. translators: %s: last 4 chars of the saved key
+#, php-format
+msgid "Chave OpenAI guardada com sucesso (termina em %s)."
+msgstr "Clave OpenAI guardada correctamente (termina en %s)."
+
+msgid "Chave OpenAI guardada com sucesso."
+msgstr "Clave OpenAI guardada correctamente."
+
+msgid "Geral"
+msgstr "General"
+
+msgid "Aparência Global"
+msgstr "Apariencia global"
+
+msgid "Conformidade"
+msgstr "Cumplimiento"
+
+msgid "Cookies"
+msgstr "Cookies"
+
+msgid "Guardar Alteracoes"
+msgstr "Guardar cambios"
+
+msgid "Multi-agente avancado"
+msgstr "Multi-agente avanzado"
+
+msgid "App movel iOS + Android"
+msgstr "App móvil iOS + Android"
+
+msgid "Atendimento humano em tempo real"
+msgstr "Atención humana en tiempo real"
+
+msgid "Agendamento Google Calendar"
+msgstr "Citas en Google Calendar"
+
+msgid "Webhooks para CRM / Zapier / n8n"
+msgstr "Webhooks para CRM / Zapier / n8n"
+
+msgid "Sync automatico de paginas e artigos"
+msgstr "Sincronización automática de páginas y artículos"
+
+msgid "Gerador de prompts com IA"
+msgstr "Generador de prompts con IA"
+
+msgid "Analytics e relatorios"
+msgstr "Analytics e informes"
+
+msgid "Disponivel separadamente"
+msgstr "Disponible por separado"
+
+msgid "Global AI Chat Pro"
+msgstr "Global AI Chat Pro"
+
+msgid "Tudo o que precisas para escalar o teu chat — funcionalidades extra distribuidas como addon separado, instalado em paralelo a este plugin."
+msgstr "Todo lo que necesitas para escalar tu chat — funcionalidades extra distribuidas como complemento separado, instalado en paralelo a este plugin."
+
+msgid "Saber mais"
+msgstr "Saber más"
+
+msgid "Chave OpenAI"
+msgstr "Clave OpenAI"
+
+msgid "Configurada"
+msgstr "Configurada"
+
+msgid "A chave e usada para gerar respostas do agente IA. Fica armazenada cifrada (AES-256-CBC) na base de dados do site e so e descifrada no momento da chamada a OpenAI."
+msgstr "La clave se usa para generar respuestas del agente de IA. Se almacena cifrada (AES-256-CBC) en la base de datos del sitio y solo se descifra en el momento de la llamada a OpenAI."
+
+msgid "OpenAI API Key"
+msgstr "OpenAI API Key"
+
+msgid "Substituir"
+msgstr "Sustituir"
+
+msgid "Chave activa, cifrada AES-256-CBC. So as iniciais e finais sao mostradas."
+msgstr "Clave activa, cifrada AES-256-CBC. Solo se muestran el inicio y el final."
+
+msgid "Cola a nova chave e clica em \"Guardar Alteracoes\". Deixa em branco e cancela para manter a actual."
+msgstr "Pega la nueva clave y haz clic en «Guardar cambios». Déjalo en blanco y cancela para mantener la actual."
+
+msgid "Cancelar"
+msgstr "Cancelar"
+
+msgid "Remover a chave OpenAI? O agente deixara de responder ate configurares uma nova."
+msgstr "¿Eliminar la clave OpenAI? El agente dejará de responder hasta que configures una nueva."
+
+msgid "Erro ao remover. Tenta novamente."
+msgstr "Error al eliminar. Inténtalo de nuevo."
+
+msgid "Obtem a tua chave em platform.openai.com/api-keys."
+msgstr "Obtén tu clave en platform.openai.com/api-keys."
+
+msgid "Remover dados ao desinstalar"
+msgstr "Eliminar datos al desinstalar"
+
+msgid "Por defeito, ao eliminar o plugin o WordPress apaga apenas os ficheiros — as tuas conversas, agentes e definicoes ficam guardados no caso de reinstalares. Ativa a opcao abaixo apenas se queres que TUDO seja eliminado na proxima desinstalacao."
+msgstr "Por defecto, al eliminar el plugin WordPress borra solo los archivos — tus conversaciones, agentes y ajustes se conservan por si reinstalaras. Activa la opción de abajo solo si quieres que TODO se elimine en la próxima desinstalación."
+
+msgid "Eliminar todos os dados ao desinstalar"
+msgstr "Eliminar todos los datos al desinstalar"
+
+msgid "Inclui: tabela de conversas, agentes, todas as definicoes (growthai_*), transients e cron jobs. Irreversivel."
+msgstr "Incluye: tabla de conversaciones, agentes, todos los ajustes (growthai_*), transients y cron jobs. Irreversible."
+
+msgid "Assistente IA"
+msgstr "Asistente IA"
+
+msgid "Como posso ajuda-lo hoje?"
+msgstr "¿En qué puedo ayudarte hoy?"
+
+msgid "Envie uma mensagem e farei o meu melhor para o ajudar!"
+msgstr "¡Envía un mensaje y haré todo lo posible por ayudarte!"
+
+msgid "Icone do Botao"
+msgstr "Icono del botón"
+
+msgid "Escolher da galeria"
+msgstr "Elegir de la galería"
+
+msgid "Upload personalizado"
+msgstr "Subida personalizada"
+
+msgid "Selecionar Imagem"
+msgstr "Seleccionar imagen"
+
+msgid "Textos"
+msgstr "Textos"
+
+msgid "Titulo do Chat"
+msgstr "Título del chat"
+
+msgid "Titulo de Boas-vindas"
+msgstr "Título de bienvenida"
+
+msgid "Titulo exibido quando o chat abre sem mensagens."
+msgstr "Título que se muestra cuando el chat se abre sin mensajes."
+
+msgid "Mensagem de Boas-vindas"
+msgstr "Mensaje de bienvenida"
+
+msgid "Texto abaixo do titulo de boas-vindas."
+msgstr "Texto debajo del título de bienvenida."
+
+msgid "Preview"
+msgstr "Vista previa"
+
+msgid "Visitante"
+msgstr "Visitante"
+
+msgid "Contacto humano pedido"
+msgstr "Contacto humano solicitado"
+
+#. translators: %s: visitor name or email
+#, php-format
+msgid "%s pediu para falar com um humano."
+msgstr "%s solicitó hablar con una persona."
+
+msgid "Novo lead recolhido"
+msgstr "Nuevo lead captado"
+
+#. translators: %s: visitor name or email
+#, php-format
+msgid "%s foi classificado como lead."
+msgstr "%s fue clasificado como lead."
+
+msgid "Este chat e operado por inteligencia artificial. Ao utilizar, aceita a nossa {policy_link}."
+msgstr "Este chat está operado por inteligencia artificial. Al utilizarlo, acepta nuestra {policy_link}."
+
+msgid "Conformidade e Politica"
+msgstr "Cumplimiento y política"
+
+msgid "Pagina de Politica de Uso de IA"
+msgstr "Página de política de uso de IA"
+
+msgid "-- Selecionar pagina --"
+msgstr "-- Seleccionar página --"
+
+msgid "Pagina com a politica de uso de IA do site."
+msgstr "Página con la política de uso de IA del sitio."
+
+msgid "Texto de Conformidade UE"
+msgstr "Texto de cumplimiento UE"
+
+msgid "Use {policy_link} onde deseja que o link para a politica aparaca."
+msgstr "Usa {policy_link} donde quieras que aparezca el enlace a la política."
+
+msgid "Registo de consentimento"
+msgstr "Registro de consentimiento"
+
+msgid "Guarda a sua escolha (aceitar/recusar) para nao pedir o consentimento novamente em cada visita. Nao contem dados pessoais — apenas \"aceite\" ou \"recusado\" e a data."
+msgstr "Guarda tu elección (aceptar/rechazar) para no solicitar el consentimiento de nuevo en cada visita. No contiene datos personales — solo «aceptado» o «rechazado» y la fecha."
+
+msgid "ID da sessão de chat"
+msgstr "ID de sesión de chat"
+
+msgid "Identificador unico aleatorio atribuido ao seu browser. Permite o agente de IA continuar a mesma conversa entre paginas e carregamentos. Sem este cookie o chat nao funciona."
+msgstr "Identificador único aleatorio asignado a tu navegador. Permite al agente de IA continuar la misma conversación entre páginas y recargas. Sin esta cookie el chat no funciona."
+
+msgid "Historico da conversa"
+msgstr "Historial de la conversación"
+
+msgid "Guarda localmente as mensagens trocadas com o agente de IA para que ao recarregar a pagina o historico nao se perca. Fica apenas no seu browser."
+msgstr "Guarda localmente los mensajes intercambiados con el agente de IA para que al recargar la página no se pierda el historial. Solo se almacena en tu navegador."
+
+msgid "Agente selecionado"
+msgstr "Agente seleccionado"
+
+msgid "Quando o site tem varios agentes, memoriza qual escolheu da ultima vez para retomar na mesma conversa."
+msgstr "Cuando el sitio tiene varios agentes, memoriza cuál elegiste la última vez para retomar la misma conversación."
+
+msgid "Utilizamos cookies essenciais para manter a sua conversa com o assistente de IA. Sem o seu consentimento, o chat nao funciona. Pode ver a lista detalhada antes de aceitar."
+msgstr "Utilizamos cookies esenciales para mantener tu conversación con el asistente de IA. Sin tu consentimiento, el chat no funciona. Puedes ver la lista detallada antes de aceptar."
+
+msgid "Aceitar"
+msgstr "Aceptar"
+
+msgid "Recusar"
+msgstr "Rechazar"
+
+msgid "Ver cookies"
+msgstr "Ver cookies"
+
+msgid "Cookies utilizados pelo plugin"
+msgstr "Cookies utilizadas por el plugin"
+
+msgid "Lista completa do armazenamento que o Global AI Chat usa no browser do visitante. Esta lista e apresentada no banner de consentimento ao visitante."
+msgstr "Lista completa del almacenamiento que Global AI Chat usa en el navegador del visitante. Esta lista se muestra en el banner de consentimiento al visitante."
+
+msgid "Nome"
+msgstr "Nombre"
+
+msgid "Local"
+msgstr "Lugar"
+
+msgid "Duração"
+msgstr "Duración"
+
+msgid "Finalidade"
+msgstr "Finalidad"
+
+msgid "Descrição"
+msgstr "Descripción"
+
+msgid "Essencial"
+msgstr "Esencial"
+
+msgid "Funcional"
+msgstr "Funcional"
+
+msgid "Banner de consentimento no site"
+msgstr "Banner de consentimiento en el sitio"
+
+msgid "Ativa quando o site nao tem um sistema RGPD proprio. O banner e mostrado antes do chat gravar qualquer cookie. Se o visitante recusar, o agente de IA nao funciona e nada e gravado no browser."
+msgstr "Actívalo cuando el sitio no tenga un sistema RGPD propio. El banner se muestra antes de que el chat guarde ninguna cookie. Si el visitante rechaza, el agente de IA no funciona y nada se guarda en el navegador."
+
+msgid "Mostrar banner de consentimento"
+msgstr "Mostrar banner de consentimiento"
+
+msgid "Texto do banner"
+msgstr "Texto del banner"
+
+msgid "HTML basico permitido (strong, em, a, br)."
+msgstr "HTML básico permitido (strong, em, a, br)."
+
+msgid "Cor de fundo"
+msgstr "Color de fondo"
+
+msgid "Cor do texto"
+msgstr "Color del texto"
+
+msgid "Texto do botão Aceitar"
+msgstr "Texto del botón Aceptar"
+
+msgid "Texto do botão Recusar"
+msgstr "Texto del botón Rechazar"
+
+msgid "Texto do botão Ver Cookies"
+msgstr "Texto del botón Ver cookies"
+
+msgid "Posição vertical"
+msgstr "Posición vertical"
+
+msgid "Topo"
+msgstr "Arriba"
+
+msgid "Centro"
+msgstr "Centro"
+
+msgid "Baixo"
+msgstr "Abajo"
+
+msgid "Posição horizontal"
+msgstr "Posición horizontal"
+
+msgid "Esquerda"
+msgstr "Izquierda"
+
+msgid "Direita"
+msgstr "Derecha"
+
+msgid "Largura do banner"
+msgstr "Anchura del banner"
+
+msgid "Em px define a largura máxima; em % é relativo à largura do ecrã. Ex: 820px (default), 100% para ocupar toda a largura."
+msgstr "En px define la anchura máxima; en % es relativo al ancho de pantalla. Ej.: 820px (predeterminado), 100% para ocupar todo el ancho."
+
+msgid "Preview do banner"
+msgstr "Vista previa del banner"
+
+msgid "Conformidade RGPD"
+msgstr "Cumplimiento RGPD"
+
+msgid "Se o banner estiver desligado (toggle acima), assume-se que o site ja tem um mecanismo de consentimento proprio — nesse caso o plugin ira respeitar uma destas convencoes: cookieyes, complianz, cookie-law-info ou um cookie generico \"cookie_consent=accepted\"."
+msgstr "Si el banner está desactivado (interruptor de arriba), se asume que el sitio ya tiene un mecanismo de consentimiento propio — en ese caso el plugin respetará una de estas convenciones: cookieyes, complianz, cookie-law-info o una cookie genérica «cookie_consent=accepted»."
+
+msgid "Se o banner estiver ligado, o chat so grava qualquer cookie/localStorage depois do visitante clicar em Aceitar."
+msgstr "Si el banner está activado, el chat solo guarda cualquier cookie/localStorage después de que el visitante haga clic en Aceptar."
+
+msgid "Se o visitante recusar, aparece uma mensagem no lugar do chat a explicar que sem consentimento o agente de IA nao pode funcionar."
+msgstr "Si el visitante rechaza, aparece un mensaje en lugar del chat explicando que sin consentimiento el agente de IA no puede funcionar."
+
+msgid "O registo da escolha (aceite/recusado) e guardado localmente durante 12 meses para nao pedir novamente em cada visita."
+msgstr "El registro de la elección (aceptado/rechazado) se guarda localmente durante 12 meses para no volver a solicitarlo en cada visita."
+
+msgid "Nenhum ficheiro recebido."
+msgstr "Ningún archivo recibido."
+
+msgid "Erro a receber o ficheiro."
+msgstr "Error al recibir el archivo."
+
+msgid "Ficheiro invalido."
+msgstr "Archivo no válido."
+
+msgid "Ficheiro demasiado grande. Maximo 20MB."
+msgstr "Archivo demasiado grande. Máximo 20 MB."
+
+msgid "Tipo de ficheiro nao suportado. Use PDF, DOCX ou TXT."
+msgstr "Tipo de archivo no admitido. Usa PDF, DOCX o TXT."
+
+msgid "Configura a tua chave OpenAI em Geral antes de carregar documentos."
+msgstr "Configura tu clave OpenAI en General antes de cargar documentos."
+
+msgid "ID do ficheiro nao fornecido."
+msgstr "ID del archivo no proporcionado."
+
+msgid "Vector store indisponivel."
+msgstr "Vector store no disponible."
+
+msgid "Erro ao remover."
+msgstr "Error al eliminar."
+
+msgid "Agente Principal"
+msgstr "Agente principal"
+
+msgid "A mensagem nao pode estar vazia."
+msgstr "El mensaje no puede estar vacío."
+
+msgid "Nenhum agente configurado."
+msgstr "Ningún agente configurado."
+
+msgid "Este agente esta desativado."
+msgstr "Este agente está desactivado."
+
+msgid "Configure a chave OpenAI em Definicoes → Geral."
+msgstr "Configura la clave OpenAI en Ajustes → General."
+
+msgid "Erro ao comunicar com a IA. Tente novamente."
+msgstr "Error al comunicarse con la IA. Inténtalo de nuevo."
+
+msgid "A chave OpenAI foi recusada. Verifica em Definicoes → Geral."
+msgstr "La clave OpenAI fue rechazada. Verifícala en Ajustes → General."
+
+msgid "De momento o assistente nao esta disponivel. Tente novamente mais tarde."
+msgstr "En este momento el asistente no está disponible. Inténtalo más tarde."
+
+msgid "O assistente esta temporariamente indisponivel. O administrador foi notificado."
+msgstr "El asistente está temporalmente no disponible. Se ha notificado al administrador."
+
+msgid "O assistente esta temporariamente indisponivel. Tente mais tarde."
+msgstr "El asistente está temporalmente no disponible. Inténtalo más tarde."
+
+msgid "O assistente esta temporariamente indisponivel. Tente novamente em instantes."
+msgstr "El asistente está temporalmente no disponible. Inténtalo de nuevo en unos instantes."
+
+#. translators: %s: comma-separated list of required field keys
+#, php-format
+msgid "Faltam informacoes obrigatorias antes de agendar: %s. Pede-as ao visitante e guarda-as com save_lead_info antes de tentar agendar."
+msgstr "Faltan datos obligatorios antes de agendar: %s. Pídelos al visitante y guárdalos con save_lead_info antes de intentar agendar."
+
+#. translators: %s: unknown function name returned by the model
+#, php-format
+msgid "Funcao desconhecida: %s"
+msgstr "Función desconocida: %s"
+
+msgid "A IA nao gerou uma resposta. Tente novamente."
+msgstr "La IA no generó una respuesta. Inténtalo de nuevo."
+
+msgid "Chave OpenAI invalida."
+msgstr "Clave OpenAI no válida."
+
+msgid "Agente de IA"
+msgstr "Agente de IA"
+
+msgid "Largura"
+msgstr "Anchura"
+
+msgid "Aceita %, px, vw."
+msgstr "Acepta %, px, vw."
+
+msgid "Altura"
+msgstr "Altura"
+
+msgid "Aceita px, vh."
+msgstr "Acepta px, vh."
+
+msgid "Cores"
+msgstr "Colores"
+
+msgid "Personalizacao"
+msgstr "Personalización"
+
+msgid "Cor principal (header e botao)"
+msgstr "Color principal (encabezado y botón)"
+
+msgid "Deixe vazio para usar as cores do agente."
+msgstr "Déjalo vacío para usar los colores del agente."
+
+msgid "Cor do balao do utilizador"
+msgstr "Color del globo del usuario"
+
+msgid "Cor de fundo do chat"
+msgstr "Color de fondo del chat"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Telefone"
+msgstr "Teléfono"
+
+msgid "Nome da Empresa"
+msgstr "Nombre de la empresa"
+
+msgid "Quando todas as informacoes forem recolhidas"
+msgstr "Cuando se recopile toda la información"
+
+msgid "Lead recolhido"
+msgstr "Lead captado"
+
+msgid "Reuniao agendada"
+msgstr "Reunión agendada"
+
+msgid "Nenhuma informacao valida fornecida."
+msgstr "No se ha proporcionado información válida."
+
+msgid "Pedido de contacto humano registado."
+msgstr "Solicitud de contacto humano registrada."
+
+msgid "Sessao nao identificada."
+msgstr "Sesión no identificada."
+
+msgid "reason_key obrigatorio."
+msgstr "reason_key obligatorio."
+
+msgid "Conversas"
+msgstr "Conversaciones"
+
+msgid "Ainda nao existem conversas."
+msgstr "Todavía no hay conversaciones."
+
+msgid "Visitante anónimo"
+msgstr "Visitante anónimo"
+
+msgid "atras"
+msgstr "hace"
+
+msgid "Atendimento ativo"
+msgstr "Atención activa"
+
+msgid "Pediu humano"
+msgstr "Solicitó humano"
+
+msgid "Nao lida"
+msgstr "No leída"
+
+msgid "Anterior"
+msgstr "Anterior"
+
+#. translators: 1: current page number, 2: total page count
+#, php-format
+msgid "Pagina %1$d de %2$d"
+msgstr "Página %1$d de %2$d"
+
+msgid "Seguinte"
+msgstr "Siguiente"
+
+msgid "Selecione uma conversa para ver as mensagens."
+msgstr "Selecciona una conversación para ver los mensajes."
+
+msgid "Conversa nao encontrada."
+msgstr "Conversación no encontrada."
+
+msgid "Conversa eliminada."
+msgstr "Conversación eliminada."
+
+msgid "Erro ao eliminar."
+msgstr "Error al eliminar."
+
+msgid "session_id obrigatorio."
+msgstr "session_id obligatorio."
+
+msgid "Falha ao criar Vector Store na OpenAI."
+msgstr "Error al crear Vector Store en OpenAI."
+
+msgid "Falha ao obter ID do ficheiro na OpenAI."
+msgstr "Error al obtener el ID del archivo en OpenAI."
+
+msgid "Aceita %, px, vw. Exemplo: 70%, 600px."
+msgstr "Acepta %, px, vw. Ejemplo: 70%, 600px."
+
+msgid "Aceita px, vh. Exemplo: 600px, 80vh."
+msgstr "Acepta px, vh. Ejemplo: 600px, 80vh."
+
+msgid "Dimensoes"
+msgstr "Dimensiones"
+
+msgid "Deixe vazio para usar as cores configuradas no agente."
+msgstr "Déjalo vacío para usar los colores configurados en el agente."
+
+msgid "Cor do texto da IA"
+msgstr "Color del texto de la IA"
+
+msgid "Layout"
+msgstr "Diseño"
+
+msgid "Arredondamento"
+msgstr "Redondeo"
+
+msgid "Chat ainda nao configurado — configura a tua chave OpenAI em Geral."
+msgstr "Chat aún no configurado — configura tu clave OpenAI en General."
+
+msgid "Agente padrao"
+msgstr "Agente predeterminado"

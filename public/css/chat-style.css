@@ -1,0 +1,649 @@
+/* ===== GrowthAI Chat Widget ===== */
+
+/* --- Floating Button --- */
+#growthai-chat-button {
+    position: fixed !important;
+    width: 60px !important;
+    height: 60px !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+    z-index: 2147483645 !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: growthai-pulse 2s ease-in-out 3;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+#growthai-chat-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.35);
+}
+
+#growthai-chat-button svg,
+#growthai-chat-button img {
+    width: 28px;
+    height: 28px;
+    color: #fff;
+    fill: none;
+    stroke: #fff;
+}
+
+#growthai-chat-button img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    stroke: none;
+}
+
+#growthai-chat-button.growthai-open svg,
+#growthai-chat-button.growthai-open img {
+    display: none;
+}
+
+#growthai-chat-button.growthai-open::after {
+    content: "\00d7";
+    font-size: 32px;
+    color: #fff;
+    line-height: 1;
+}
+
+@keyframes growthai-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+/* --- Overlay --- */
+#growthai-chat-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: rgba(0, 0, 0, 0.85) !important;
+    z-index: 2147483646 !important;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+#growthai-chat-overlay.growthai-visible {
+    opacity: 1;
+}
+
+/* --- Chat Window --- */
+#growthai-chat-window {
+    width: 100%;
+    max-width: 480px;
+    height: 600px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    display: flex;
+    flex-direction: column;
+    transform: scale(0.95);
+    transition: transform 0.2s ease;
+}
+
+#growthai-chat-overlay.growthai-visible #growthai-chat-window {
+    transform: scale(1);
+}
+
+/* --- Header --- */
+#growthai-chat-header {
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(99, 102, 241, 0.3);
+    backdrop-filter: blur(8px);
+}
+
+#growthai-chat-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#growthai-chat-header-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: rgba(165, 180, 252, 1);
+    fill: none;
+}
+
+#growthai-chat-header-title {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+#growthai-chat-header-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#growthai-chat-reset,
+#growthai-chat-close,
+#growthai-chat-switch-agent {
+    background: none;
+    border: none;
+    color: rgba(199, 210, 254, 0.8);
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+    transition: color 0.15s;
+}
+
+#growthai-chat-close {
+    font-size: 24px;
+}
+
+#growthai-chat-reset:hover,
+#growthai-chat-close:hover,
+#growthai-chat-switch-agent:hover {
+    color: #fff;
+}
+
+#growthai-chat-reset svg,
+#growthai-chat-switch-agent svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+}
+
+/* --- Messages --- */
+#growthai-chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.5);
+}
+
+#growthai-chat-messages::-webkit-scrollbar {
+    width: 4px;
+}
+
+#growthai-chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#growthai-chat-messages::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.3);
+    border-radius: 2px;
+}
+
+/* --- Welcome Screen --- */
+#growthai-chat-welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+}
+
+#growthai-chat-welcome-icon svg {
+    width: 48px;
+    height: 48px;
+    stroke: rgba(129, 140, 248, 1);
+    fill: none;
+    margin-bottom: 16px;
+}
+
+#growthai-chat-welcome h3 {
+    color: rgba(199, 210, 254, 1);
+    font-size: 20px;
+    margin: 0 0 8px 0;
+    font-weight: 500;
+}
+
+#growthai-chat-welcome p {
+    color: rgba(148, 163, 184, 1);
+    font-size: 14px;
+    margin: 0;
+    max-width: 280px;
+}
+
+/* --- Message Bubbles --- */
+.growthai-msg {
+    display: flex;
+    margin-bottom: 12px;
+    animation: growthai-fade-in 0.3s ease-out;
+}
+
+.growthai-msg-user {
+    justify-content: flex-end;
+}
+
+.growthai-msg-ai {
+    justify-content: flex-start;
+}
+
+.growthai-msg-bubble {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+
+.growthai-msg-user .growthai-msg-bubble {
+    color: #fff;
+    border-top-right-radius: 4px;
+}
+
+.growthai-msg-ai .growthai-msg-bubble {
+    background: rgba(51, 65, 85, 0.6);
+    color: rgba(241, 245, 249, 1);
+    border-top-left-radius: 4px;
+    border: 1px solid rgba(71, 85, 105, 0.5);
+}
+.growthai-msg-ai .growthai-msg-bubble::before {
+    content: attr(data-agent);
+    display: block;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: rgba(148, 163, 184, 0.8);
+    margin-bottom: 4px;
+}
+.growthai-msg-ai .growthai-msg-bubble:not([data-agent])::before { display: none; }
+
+/* --- Typing Indicator --- */
+.growthai-typing {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 12px;
+}
+
+.growthai-typing-bubble {
+    background: rgba(51, 65, 85, 0.6);
+    border: 1px solid rgba(71, 85, 105, 0.5);
+    border-radius: 16px;
+    border-top-left-radius: 4px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.growthai-typing-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(129, 140, 248, 1);
+    animation: growthai-typing-pulse 1.4s infinite;
+}
+
+.growthai-typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.growthai-typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes growthai-typing-pulse {
+    0%, 60%, 100% { opacity: 0.3; transform: scale(0.8); }
+    30% { opacity: 1; transform: scale(1); }
+}
+
+/* --- Input Form --- */
+#growthai-chat-form {
+    padding: 16px;
+    border-top: 1px solid rgba(51, 65, 85, 0.5);
+    background: rgba(30, 41, 59, 0.3);
+    transition: border-color 0.2s, background 0.2s;
+}
+
+#growthai-chat-form.growthai-focused {
+    border-top-color: rgba(99, 102, 241, 0.7);
+    background: rgba(30, 41, 59, 0.8);
+}
+
+#growthai-chat-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#growthai-chat-input {
+    width: 100%;
+    background: rgba(51, 65, 85, 0.5);
+    border: 1px solid rgba(71, 85, 105, 0.5);
+    border-radius: 9999px;
+    padding: 12px 48px 12px 16px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#growthai-chat-input::placeholder {
+    color: rgba(148, 163, 184, 1);
+}
+
+#growthai-chat-input:focus {
+    border-color: rgba(99, 102, 241, 0.7);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+#growthai-chat-send {
+    position: absolute;
+    right: 4px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s;
+    padding: 0;
+}
+
+#growthai-chat-send:disabled {
+    background: rgba(51, 65, 85, 0.5);
+    color: rgba(100, 116, 139, 1);
+    cursor: not-allowed;
+}
+
+#growthai-chat-send svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* --- Spinner (loading) --- */
+#growthai-chat-send .growthai-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: growthai-spin 0.6s linear infinite;
+}
+
+@keyframes growthai-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- Compliance Footer --- */
+#growthai-chat-compliance {
+    padding: 8px 16px;
+    font-size: 11px;
+    color: rgba(148, 163, 184, 0.8);
+    text-align: center;
+    border-top: 1px solid rgba(51, 65, 85, 0.3);
+    background: rgba(15, 23, 42, 0.6);
+}
+
+#growthai-chat-compliance a {
+    color: rgba(165, 180, 252, 0.9);
+    text-decoration: underline;
+}
+
+#growthai-chat-compliance a:hover {
+    color: #fff;
+}
+
+/* --- Pro promo footer (visitor-facing) — always amber --- */
+#growthai-chat-footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    flex-wrap: wrap !important;
+    padding: 7px 14px !important;
+    margin: 0 !important;
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    background: linear-gradient(180deg, rgba(245, 158, 11, 0.98), rgba(217, 119, 6, 1)) !important;
+    color: #fff !important;
+    letter-spacing: 0.2px !important;
+    border-bottom-left-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
+    border-top: 1px solid rgba(180, 83, 9, 0.5) !important;
+    transition: filter 0.2s ease, transform 0.1s ease !important;
+}
+#growthai-chat-footer:hover {
+    filter: brightness(1.08) !important;
+}
+#growthai-chat-footer:active {
+    transform: translateY(1px) !important;
+}
+#growthai-chat-footer .growthai-chat-footer-brand {
+    font-weight: 700 !important;
+    color: #fff !important;
+}
+#growthai-chat-footer .growthai-chat-footer-sep {
+    opacity: 0.55 !important;
+    color: #fff !important;
+}
+#growthai-chat-footer .growthai-chat-footer-tag {
+    color: rgba(255, 255, 255, 0.92) !important;
+}
+#growthai-chat-footer .growthai-chat-footer-cta {
+    margin-left: 4px !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.15) !important;
+}
+
+/* --- Animations --- */
+@keyframes growthai-fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Button Position (defaults: bottom-right) --- */
+#growthai-chat-button.growthai-pos-bottom-right { bottom: 20px !important; right: 20px !important; }
+#growthai-chat-button.growthai-pos-bottom-left { bottom: 20px !important; left: 20px !important; }
+#growthai-chat-button.growthai-pos-top-right { top: 20px !important; right: 20px !important; }
+#growthai-chat-button.growthai-pos-top-left { top: 20px !important; left: 20px !important; }
+
+/* --- Agent Selector (multi-agent) --- */
+#growthai-agent-selector {
+    flex: 1;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+/* --- Shortcode Inline Mode --- */
+.growthai-shortcode-wrapper {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.growthai-shortcode-wrapper #growthai-chat-window {
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    border-radius: 12px !important;
+    transform: none !important;
+}
+
+.growthai-shortcode-wrapper #growthai-chat-messages {
+    flex: 1;
+}
+
+/* --- Responsive (Mobile) --- */
+@media (max-width: 640px) {
+    #growthai-chat-button {
+        width: 50px;
+        height: 50px;
+    }
+
+    #growthai-chat-button.growthai-pos-bottom-right { bottom: 16px !important; right: 16px !important; }
+    #growthai-chat-button.growthai-pos-bottom-left { bottom: 16px !important; left: 16px !important; }
+    #growthai-chat-button.growthai-pos-top-right { top: 16px !important; right: 16px !important; }
+    #growthai-chat-button.growthai-pos-top-left { top: 16px !important; left: 16px !important; }
+
+    #growthai-chat-button svg,
+    #growthai-chat-button img {
+        width: 24px;
+        height: 24px;
+    }
+
+    #growthai-chat-window {
+        width: 95vw;
+        height: 85vh;
+        max-width: none;
+        border-radius: 12px;
+    }
+
+    #growthai-chat-input {
+        font-size: 16px; /* Prevents iOS zoom */
+    }
+}
+
+/* === Admin (Human) Messages === */
+.growthai-msg-admin {
+    align-items: flex-start;
+}
+.growthai-msg-bubble-admin {
+    background: rgba(251, 191, 36, 0.15) !important;
+    color: #fbbf24 !important;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    position: relative;
+}
+.growthai-msg-bubble-admin::before {
+    content: 'Atendente';
+    display: block;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #f59e0b;
+    margin-bottom: 4px;
+}
+.growthai-theme-light .growthai-msg-bubble-admin {
+    background: #fef3c7 !important;
+    color: #92400e !important;
+    border: 1px solid #fde68a;
+}
+.growthai-theme-light .growthai-msg-bubble-admin::before {
+    color: #b45309;
+}
+
+/* === Light Theme === */
+.growthai-theme-light #growthai-chat-window {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0;
+}
+.growthai-theme-light #growthai-chat-header {
+    background: #f1f5f9 !important;
+    border-bottom: 1px solid #e2e8f0;
+}
+.growthai-theme-light #growthai-chat-header-title { color: #1e293b; }
+.growthai-theme-light #growthai-chat-close,
+.growthai-theme-light #growthai-chat-reset,
+.growthai-theme-light #growthai-chat-switch-agent { color: #64748b; }
+.growthai-theme-light #growthai-chat-close:hover,
+.growthai-theme-light #growthai-chat-reset:hover,
+.growthai-theme-light #growthai-chat-switch-agent:hover { color: #1e293b; }
+.growthai-theme-light .growthai-msg-ai .growthai-msg-bubble {
+    background: #f1f5f9; color: #1e293b;
+}
+.growthai-theme-light .growthai-msg-ai .growthai-msg-bubble::before {
+    color: #94a3b8;
+}
+.growthai-theme-light #growthai-chat-form {
+    background: #f8fafc; border-top: 1px solid #e2e8f0;
+}
+.growthai-theme-light #growthai-chat-input {
+    background: #fff; color: #1e293b; border-color: #e2e8f0;
+}
+.growthai-theme-light #growthai-chat-compliance {
+    background: #f8fafc; color: #64748b; border-top: 1px solid #e2e8f0;
+}
+.growthai-theme-light #growthai-chat-footer {
+    background: #f8fafc; color: #94a3b8;
+}
+.growthai-theme-light #growthai-chat-footer a { color: #64748b; }
+.growthai-theme-light .growthai-typing-dot { background: #94a3b8; }
+
+/* === Animations === */
+#growthai-chat-overlay[data-animation="slide-up"].growthai-visible #growthai-chat-window {
+    animation: growthai-slide-up 0.3s ease-out;
+}
+#growthai-chat-overlay[data-animation="bounce"].growthai-visible #growthai-chat-window {
+    animation: growthai-bounce-in 0.5s ease-out;
+}
+@keyframes growthai-slide-up {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+@keyframes growthai-bounce-in {
+    0% { transform: scale(0.8); opacity: 0; }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* === Proactive Message Bubble === */
+.growthai-proactive {
+    position: fixed;
+    z-index: 99997;
+    bottom: 90px;
+    max-width: 260px;
+    padding: 12px 16px;
+    background: #fff;
+    color: #1e293b;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    font-size: 13px;
+    line-height: 1.4;
+    cursor: pointer;
+    animation: growthai-fade-in 0.3s ease-out;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.growthai-proactive-right { right: 20px; }
+.growthai-proactive-left { left: 20px; }
+.growthai-proactive button {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    flex-shrink: 0;
+}
+.growthai-proactive button:hover { color: #1e293b; }
+.growthai-proactive::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    transform: rotate(45deg);
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+}
+.growthai-proactive-right::after { right: 24px; }
+.growthai-proactive-left::after { left: 24px; }
