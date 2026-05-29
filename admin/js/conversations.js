@@ -152,7 +152,28 @@
                     '</div></div>';
             }
 
-            $('#growthai-conv-messages').html(html).scrollTop(999999);
+            // Preserve the admin's scroll position across polls. Only snap
+            // to the latest message when the admin was already pinned to
+            // the bottom (within 60px) — otherwise leave their viewport
+            // alone so they can scroll up to re-read older context
+            // without being yanked back every 2 seconds.
+            var $msgs = $('#growthai-conv-messages');
+            var el = $msgs.get(0);
+            var prevTop = el ? el.scrollTop : 0;
+            var prevHeight = el ? el.scrollHeight : 0;
+            var atBottom = el
+                ? (prevHeight - prevTop - el.clientHeight < 60)
+                : true;
+            $msgs.html(html);
+            if (el) {
+                if (atBottom) {
+                    el.scrollTop = el.scrollHeight;
+                } else {
+                    // Keep the same relative position so messages that
+                    // were on screen stay on screen.
+                    el.scrollTop = prevTop + (el.scrollHeight - prevHeight);
+                }
+            }
 
             // Fire a custom event so the Pro addon's handoff JS can append
             // its admin-takeover UI (Reply / End / Enter conversa). The Free
@@ -224,7 +245,12 @@
                 html += '</div></div>';
             });
 
+            // Same scroll-preservation contract as the messages panel:
+            // the admin should never lose their place in the list just
+            // because a background refresh fired.
+            var prevListTop = container.scrollTop();
             container.html(html);
+            container.scrollTop(prevListTop);
 
             // Re-bind click events
             container.find('.growthai-conversation-item').on('click', function () {

@@ -15,7 +15,7 @@ class GrowthAI_Conversations {
 
     const TABLE = 'growthai_conversations';
     const DB_VERSION_OPTION = 'growthai_conversations_db_version';
-    const DB_VERSION = '3.0';
+    const DB_VERSION = '3.1';
     const LEAD_FIELDS_OPTION = 'growthai_lead_fields';
     const EMAIL_TRIGGERS_OPTION = 'growthai_email_triggers';
     const WEBHOOK_TRIGGERS_OPTION = 'growthai_webhook_triggers';
@@ -62,6 +62,7 @@ class GrowthAI_Conversations {
             admin_read TINYINT(1) NOT NULL DEFAULT 0,
             handoff_active TINYINT(1) NOT NULL DEFAULT 0,
             handoff_started_at DATETIME NULL,
+            handoff_owner_device_id VARCHAR(64) DEFAULT NULL,
             created_at DATETIME NOT NULL,
             updated_at DATETIME NOT NULL,
             PRIMARY KEY (id),
@@ -186,30 +187,58 @@ class GrowthAI_Conversations {
         }
 
         // Patterns ordered from most-explicit to least-explicit.
-        // Captures up to four capitalised tokens (handles "Joao da Silva").
-        $name_token  = '[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ][A-Za-zÁÉÍÓÚÀÂÊÔÃÕÇáéíóúàâêôãõçñ\'’\-]+';
+        // Token = any latin letter (upper or lower) so we also catch
+        // visitors who type their own name in lowercase ("meu nome é
+        // thiago vaz"). We re-capitalise the captured value before
+        // returning so the saved lead row stays Title Case.
+        $name_token  = '[A-Za-zÁÉÍÓÚÀÂÊÔÃÕÇáéíóúàâêôãõçñ][A-Za-zÁÉÍÓÚÀÂÊÔÃÕÇáéíóúàâêôãõçñ\'’\-]+';
         $name_phrase = $name_token . '(?:\s+(?:da|de|do|das|dos|von|van|de\s+la)?\s*' . $name_token . '){0,3}';
 
         $patterns = [
             '/(?:meu\s+nome\s+(?:e|é|é\s+o|é\s+a)|chamo[-\s]me|me\s+chamo|sou\s+(?:o|a|um|uma)|sou)\s+(' . $name_phrase . ')/iu',
             '/(?:my\s+name\s+is|i\s*\'?\s*m|i\s+am)\s+(' . $name_phrase . ')/iu',
             // "Olá, Joao Silva aqui" / "Joao Silva, queria saber..."
-            '/^\s*(?:ola[!,\s]+|oi[!,\s]+|hello[!,\s]+|hi[!,\s]+)?(' . $name_phrase . ')\s*[,!]/u',
+            '/^\s*(?:ola[!,\s]+|oi[!,\s]+|hello[!,\s]+|hi[!,\s]+)?(' . $name_phrase . ')\s*[,!]/iu',
         ];
 
         foreach ($recent as $text) {
             foreach ($patterns as $pat) {
                 if (preg_match($pat, $text, $m) && !empty($m[1])) {
                     $candidate = trim($m[1]);
-                    // Filter obvious false positives.
+                    // Filter obvious false positives (case-insensitive
+                    // because the token regex now accepts lowercase).
                     if (mb_strlen($candidate) < 2) continue;
-                    $blacklist = ['Bom', 'Boa', 'Boas', 'Ola', 'Olá', 'Oi', 'Hello', 'Hi', 'Hey'];
-                    if (in_array($candidate, $blacklist, true)) continue;
-                    return $candidate;
+                    $blacklist_lc = ['bom', 'boa', 'boas', 'ola', 'olá', 'oi', 'hello', 'hi', 'hey'];
+                    if (in_array(mb_strtolower($candidate), $blacklist_lc, true)) continue;
+                    // Normalise to Title Case so the admin UI / CRMs that
+                    // consume the lead row don't get "thiago vaz" for
+                    // someone who typed in a rush.
+                    return self::title_case_name($candidate);
                 }
             }
         }
         return '';
+    }
+
+    /**
+     * Title-case a name string, preserving lowercase connectors common in
+     * Portuguese / Spanish family names ("Joao DA Silva" → "Joao da Silva").
+     */
+    private static function title_case_name(string $name): string {
+        $name = trim(preg_replace('/\s+/', ' ', $name));
+        if ($name === '') return $name;
+        $lower_connectors = ['da', 'de', 'do', 'das', 'dos', 'von', 'van', 'la', 'di', 'del'];
+        $parts = explode(' ', $name);
+        $out = [];
+        foreach ($parts as $idx => $part) {
+            $lc = mb_strtolower($part);
+            if ($idx > 0 && in_array($lc, $lower_connectors, true)) {
+                $out[] = $lc;
+            } else {
+                $out[] = mb_convert_case($part, MB_CASE_TITLE, 'UTF-8');
+            }
+        }
+        return implode(' ', $out);
     }
 
     /**
@@ -466,8 +495,17 @@ class GrowthAI_Conversations {
         // Get current full lead data + recent visitor messages for the
         // server-side name extraction fallback.
         $current = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-            $wpdb->prepare("SELECT lead_name, lead_email, lead_phone, lead_company, lead_data, messages FROM {$table} WHERE session_id = %s", $session_id) // phpcs:ignore WordPress.DB
+            $wpdb->prepare("SELECT lead_name, lead_email, lead_phone, lead_company, lead_data, lead_info_collected, messages FROM {$table} WHERE session_id = %s", $session_id) // phpcs:ignore WordPress.DB
         );
+
+        // Track whether the conversation was already known to have lead
+        // info before this call — used below to detect the "first capture"
+        // transition (zero lead fields → at least one lead field).
+        $had_any_lead_before =
+            !empty($current->lead_name) ||
+            !empty($current->lead_email) ||
+            !empty($current->lead_phone) ||
+            !empty($current->lead_company);
 
         // Belt-and-braces name recovery: the model occasionally calls
         // save_lead_info with email-only even when the visitor gave a
@@ -521,8 +559,19 @@ class GrowthAI_Conversations {
             return ['success' => false, 'error' => __('Nenhuma informacao valida fornecida.', 'global-ai-chat')];
         }
 
-        // Build update — built-in fields map to columns; everything else goes to lead_data JSON
-        $builtin_map = ['name' => 'lead_name', 'email' => 'lead_email', 'phone' => 'lead_phone', 'company' => 'lead_company'];
+        // Build update — built-in fields map to columns; everything else goes to lead_data JSON.
+        // The PT keys mirror EN so an agent labeled "telefone"/"nome"/"empresa"
+        // (which sanitize_dynamic_list slugifies into "telefone"/"nome"/"empresa"
+        // when the row was added without an explicit key) still routes the
+        // visitor's data to the dedicated DB columns instead of stashing
+        // it into the lead_data JSON blob and losing column-level
+        // filtering/display.
+        $builtin_map = [
+            'name' => 'lead_name', 'nome' => 'lead_name',
+            'email' => 'lead_email',
+            'phone' => 'lead_phone', 'telefone' => 'lead_phone', 'telemovel' => 'lead_phone', 'tel' => 'lead_phone',
+            'company' => 'lead_company', 'empresa' => 'lead_company',
+        ];
         $update = [];
         $extra_data = [];
         foreach ($data as $k => $v) {
@@ -548,10 +597,24 @@ class GrowthAI_Conversations {
 
         $wpdb->update($table, $update, ['session_id' => $session_id]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 
+        // First capture = the conversation had no lead fields before this
+        // call and now has at least one. Used by the caller to fire a
+        // single "new lead" notification on the visitor becoming
+        // identifiable, even when the agent requires more fields than the
+        // visitor has provided so far (otherwise admins only ever hear
+        // about complete leads — too strict for live-chat handoff).
+        $now_has_any_lead_field =
+            !empty($update['lead_name']) ||
+            !empty($update['lead_email']) ||
+            !empty($update['lead_phone']) ||
+            !empty($update['lead_company']);
+        $first_capture = !$had_any_lead_before && $now_has_any_lead_field && !empty($saved_keys);
+
         return [
             'success'       => true,
             'saved'         => $saved_keys,
             'all_collected' => $all_collected,
+            'first_capture' => $first_capture,
         ];
     }
 
@@ -819,7 +882,15 @@ class GrowthAI_Conversations {
         switch ($name) {
             case 'save_lead_info':
                 $result = self::save_lead_info($session_id, $args, $agent_config);
-                if (!empty($result['all_collected'])) {
+                // Notify when either:
+                //   (a) every required field is now collected — strict signal,
+                //       was the only fire condition before 3.6.8.
+                //   (b) this is the first time the conversation captured any
+                //       lead field at all — covers the common case where the
+                //       agent's lead_fields list demands more keys than the
+                //       visitor has actually provided yet, but admins still
+                //       want to know a lead became identifiable.
+                if (!empty($result['all_collected']) || !empty($result['first_capture'])) {
                     self::maybe_send_summary($session_id, 'lead_info_collected');
                     do_action('global_ai_chat_notify', 'lead_info_collected', $session_id);
                 }

@@ -124,6 +124,11 @@ class GrowthAI_API_Handler {
                     'updated_at'    => current_time('mysql'),
                 ], ['session_id' => $session_id]);
 
+                // Notify the human attendant who owns this handoff (Pro
+                // layer routes the push only to that device via its
+                // `handoff_owner_device_id`).
+                do_action('global_ai_chat_notify', 'handoff_visitor_message', $session_id);
+
                 // Return pending admin messages that the visitor hasn't seen
                 $last_seen = intval($request->get_param('last_seen_index') ?? 0);
                 $admin_msgs = [];
@@ -434,9 +439,25 @@ class GrowthAI_API_Handler {
 
             // Safety net: if the visitor just dropped an email/phone but the
             // LLM forgot to call `save_lead_info`, persist it ourselves.
+            // Mirror execute_function's notification path so push, email and
+            // webhook handlers also fire on this fallback (otherwise the
+            // mobile app and email/webhook integrations only get notified
+            // when the model uses the tool — which gpt-4o-mini routinely
+            // skips even when the visitor self-introduced clearly).
             $extracted = self::extract_contact_info($message);
             if (!empty($extracted)) {
-                GrowthAI_Conversations::save_lead_info($session_id, $extracted);
+                $lead_result = GrowthAI_Conversations::save_lead_info(
+                    $session_id,
+                    $extracted,
+                    $agent_config
+                );
+                if (
+                    !empty($lead_result['all_collected'])
+                    || !empty($lead_result['first_capture'])
+                ) {
+                    GrowthAI_Conversations::maybe_send_summary($session_id, 'lead_info_collected');
+                    do_action('global_ai_chat_notify', 'lead_info_collected', $session_id);
+                }
             }
 
             // Track token usage per conversation

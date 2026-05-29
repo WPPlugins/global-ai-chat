@@ -4,7 +4,7 @@ Tags: chatbot, ai, openai, assistant, chat
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 3.6.7
+Stable tag: 3.6.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -95,6 +95,67 @@ Implications:
 * Old browsers without the Web Crypto API fall back to `Math.random()` — a worse entropy source. We surface this in the JS for transparency; if your audience relies on legacy browsers, factor that into your threat model.
 
 == Changelog ==
+
+= 3.6.12 =
+* Lead capture: the name-extraction fallback used to require a
+  capitalised first letter ("Thiago Vaz" yes, "thiago vaz" no), so
+  any visitor who self-introduced in lowercase ended up with their
+  name lost. The token regex now accepts mixed case and the saved
+  value is normalised to Title Case before persisting.
+* Lead capture: extended the column allow-list (`name`, `email`,
+  `phone`, `company`) to also accept the Portuguese equivalents
+  (`nome`, `telefone`, `telemovel`, `tel`, `empresa`). Without this,
+  an agent created with a phone field labeled "telefone" (which
+  sanitize_dynamic_list slugifies into key="telefone") wrote the
+  visitor's phone number into the `lead_data` JSON blob instead of
+  the dedicated column, so the admin UI displayed "Lead: email"
+  with no phone visible.
+
+= 3.6.11 =
+* Admin conversations viewer no longer yanks the scrollbar around on
+  every 2-second poll. The messages panel now preserves the admin's
+  scroll position when they have scrolled away from the most recent
+  message, and only auto-pins to the bottom when they were already
+  at the bottom (within 60px). The conversation list on the left
+  also keeps its scroll position across the 10-second list refresh
+  instead of resetting to the top.
+
+= 3.6.10 =
+* Live-chat handoff: the conversations table gains a new column
+  `handoff_owner_device_id` (VARCHAR(64), nullable). When the optional
+  Pro addon's mobile app takes over a conversation, it stamps the
+  acting device's UUID here so other mobile devices know to lock the
+  conversation UI. Adding the column lifts the DB schema version
+  to 3.1 — dbDelta runs on the next admin load.
+* Live-chat handoff: when a visitor sends a message while
+  `handoff_active=1`, the API handler now fires a new
+  `handoff_visitor_message` event on `global_ai_chat_notify`. The Pro
+  addon's push relay routes this event to the single owning device
+  (no fan-out), so the human attendant gets a direct push without
+  spamming every other paired phone.
+
+= 3.6.9 =
+* Lead capture safety-net now also notifies. When the LLM forgets to
+  call `save_lead_info` and the visitor's message has an email/phone,
+  the safety net in `class-api-handler.php` was persisting the lead
+  silently — it now also fires the `global_ai_chat_notify` action so
+  push, email and webhook integrations on the Pro side hear about
+  these captures (previously only AI-tool-call captures triggered
+  notifications).
+* Agents admin: the Leads tab now delegates extra-field collection to
+  add-ons via the `growthai:collect-agent-fields` event. The previous
+  Save handler only persisted `lead_enabled` + `lead_fields`, silently
+  dropping every extra Pro field rendered in that tab (push triggers,
+  email summary toggle/recipient/triggers).
+
+= 3.6.8 =
+* Lead notifications: the `lead_info_collected` action now also fires
+  the first time a conversation captures any lead field (not only when
+  every required field is filled). This lets the optional Pro mobile
+  app / webhooks notify the admin as soon as a visitor becomes
+  identifiable, even when the agent's `lead_fields` list demands more
+  keys than the visitor has provided so far. Strict completion still
+  fires the action as before.
 
 = 3.6.7 =
 * Internationalization: the admin and widget UI is now translatable, with bundled translations for English (en_US), Spanish (es_ES) and European Portuguese (pt_PT). Added `load_plugin_textdomain()` so the shipped `/languages` files load, and a `global-ai-chat.pot` template for further translations.

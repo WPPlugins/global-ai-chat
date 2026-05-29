@@ -129,20 +129,26 @@ class GrowthAI_Frontend {
         }
         $enqueued = true;
 
-        $cache_bust = GROWTHAI_CHAT_VERSION;
+        // Cache-bust by file mtime so JS/CSS edits reach browsers even when the
+        // plugin version constant is unchanged (e.g. a hotfix shipped under the
+        // same release). Falls back to the version constant if mtime is absent.
+        $js_path  = GROWTHAI_CHAT_PLUGIN_DIR . 'public/js/chat-script.js';
+        $css_path = GROWTHAI_CHAT_PLUGIN_DIR . 'public/css/chat-style.css';
+        $js_ver   = file_exists($js_path)  ? filemtime($js_path)  : GROWTHAI_CHAT_VERSION;
+        $css_ver  = file_exists($css_path) ? filemtime($css_path) : GROWTHAI_CHAT_VERSION;
 
         wp_enqueue_style(
             'growthai-chat-style',
             GROWTHAI_CHAT_PLUGIN_URL . 'public/css/chat-style.css',
             [],
-            GROWTHAI_CHAT_VERSION . '.' . $cache_bust
+            $css_ver
         );
 
         wp_enqueue_script(
             'growthai-chat-script',
             GROWTHAI_CHAT_PLUGIN_URL . 'public/js/chat-script.js',
             [],
-            GROWTHAI_CHAT_VERSION . '.' . $cache_bust,
+            $js_ver,
             false
         );
 

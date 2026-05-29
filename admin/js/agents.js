@@ -37,6 +37,13 @@
                     lead_enabled: $('#agent-lead-enabled').is(':checked') ? '1' : '0',
                     lead_fields: collectDynamicList('#agent-lead-fields-list'),
                 };
+                // Let Pro/extensions add their own fields to the leads tab
+                // (push_triggers, email_triggers, summary_email, etc.) by
+                // merging whatever the collect-agent-fields event returns
+                // for this tab. Free only owns lead_enabled + lead_fields;
+                // every other Leads-tab field is contributed by add-ons.
+                var leadsExtras = $(document).triggerHandler('growthai:collect-agent-fields', [tab]) || {};
+                $.extend(fields, leadsExtras);
             } else {
                 // Unknown tab — let extensions (third-party / future hooks)
                 // populate via the global_ai_chat_agent_save_fields filter

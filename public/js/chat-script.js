@@ -137,7 +137,11 @@
         if (!agent) return {};
         return {
             chatColor: agent.chatColor || config.chatColor || '#4f46e5',
-            title: agent.chatTitle || config.title || 'Assistente IA',
+            // Prefer the agent's own name in the chat header so each agent
+            // is visibly distinct. A per-agent `chatTitle` overrides the name
+            // when the admin wants a custom header label; everything else
+            // falls back to the global title or a generic default.
+            title: agent.chatTitle || agent.name || config.title || 'Assistente IA',
             welcomeTitle: agent.welcomeTitle || config.welcomeTitle || 'Como posso ajuda-lo hoje?',
             welcomeMessage: agent.welcomeMessage || config.welcomeMessage || 'Envie uma mensagem e farei o meu melhor para o ajudar!',
             icon: agent.icon || config.icon || '',
@@ -704,33 +708,23 @@
 
     // --- Agent Selection ---
     function selectAgent(agentId) {
-        // If the visitor picked the same agent they already had open, just
-        // go back to the existing conversation without wiping anything.
+        // Re-picking the SAME agent that's already open: just return to it.
         var isSameAgent = currentAgentId === agentId && messages.length > 0;
 
+        // Persist the OUTGOING agent's thread before switching away, so every
+        // agent keeps its own conversation (restored when picked again).
+        if (config.multiAgent && currentAgentId && currentAgentId !== agentId) {
+            saveSession();
+        }
+
         currentAgentId = agentId;
-        var agent = findAgentById(agentId);
-        var ac = getAgentConfig(agent);
-
-        // Update UI with agent's config
-        var headerEl = document.getElementById('growthai-chat-header');
-        var titleEl = document.getElementById('growthai-chat-header-title');
-        var iconEl = document.getElementById('growthai-chat-header-icon');
-
-        if (titleEl) titleEl.textContent = ac.title;
-        if (iconEl && agent && agent.icon) iconEl.innerHTML = agent.icon;
-        if (headerEl) headerEl.style.backgroundColor = hexToRgba(ac.chatColor, 0.3);
-        if (sendBtn) sendBtn.style.backgroundColor = ac.chatColor;
-        document.documentElement.style.setProperty('--growthai-chat-color', ac.chatColor);
+        applyAgentTheme(agentId);
 
         // Hide selector, show chat (and reveal the "trocar agente" header button)
         hideAgentSelector();
 
         // Save selected agent (respects GDPR consent)
         safeSetItem(STORAGE_KEY + '_agent', String(agentId));
-
-        config._activeWelcomeTitle = ac.welcomeTitle;
-        config._activeWelcomeMessage = ac.welcomeMessage;
 
         if (isSameAgent) {
             // Same agent — keep the thread, just scroll to the latest message.
@@ -743,13 +737,30 @@
             return;
         }
 
-        // Different agent — start a fresh conversation with that agent.
+        // Switch to THIS agent's own thread: restore it if it exists, else
+        // start fresh with its own session_id (keeps each agent's backend
+        // conversation separate). Nothing is wiped — the other agent's thread
+        // was just saved above and stays in storage.
         messages = [];
         responseId = null;
         welcomeSent = false;
         messagesContainer.innerHTML = '';
 
-        sendWelcomeMessages();
+        var t = config.multiAgent ? loadThread(agentId) : null;
+        if (t && t.messages.length > 0) {
+            messages = t.messages;
+            responseId = t.responseId;
+            if (t.sessionId) sessionId = t.sessionId;
+            welcomeSent = true;
+            handoffLastIndex = messages.length;
+            renderThread();
+        } else {
+            if (config.multiAgent) {
+                sessionId = 'gai_' + generateRandomToken();
+                handoffLastIndex = 0;
+            }
+            sendWelcomeMessages();
+        }
         input.focus();
     }
 
@@ -771,68 +782,116 @@
         if (sbtn && config.multiAgent) sbtn.style.display = '';
     }
 
-    // --- Session Storage ---
+    // --- Session Storage (per-agent threads when multi-agent) ---
+
+    // Storage key for an agent's conversation. Multi-agent installs keep one
+    // thread per agent so switching agents never loses a chat; single-agent
+    // installs keep the legacy single key untouched (backward-compatible).
+    function threadKey(agentId) {
+        return (config.multiAgent && agentId)
+            ? STORAGE_KEY + '_a' + agentId
+            : STORAGE_KEY;
+    }
+
+    function loadThread(agentId) {
+        try {
+            var raw = localStorage.getItem(threadKey(agentId));
+            if (!raw) return null;
+            var d = JSON.parse(raw);
+            return {
+                messages: d.messages || [],
+                responseId: d.responseId || null,
+                sessionId: d.sessionId || null,
+                agentId: d.agentId || agentId,
+            };
+        } catch (e) { return null; }
+    }
+
+    // Apply an agent's header (title/icon/colour) + welcome copy.
+    function applyAgentTheme(agentId) {
+        var agent = findAgentById(agentId);
+        if (!agent) return;
+        var ac = getAgentConfig(agent);
+        var titleEl = document.getElementById('growthai-chat-header-title');
+        var headerEl = document.getElementById('growthai-chat-header');
+        var iconEl = document.getElementById('growthai-chat-header-icon');
+        if (titleEl) titleEl.textContent = ac.title;
+        if (iconEl && agent.icon) iconEl.innerHTML = agent.icon;
+        if (headerEl) headerEl.style.backgroundColor = hexToRgba(ac.chatColor, 0.3);
+        if (sendBtn) sendBtn.style.backgroundColor = ac.chatColor;
+        document.documentElement.style.setProperty('--growthai-chat-color', ac.chatColor);
+        config._activeWelcomeTitle = ac.welcomeTitle;
+        config._activeWelcomeMessage = ac.welcomeMessage;
+    }
+
+    // Re-render the in-memory `messages` array into the DOM (restored thread).
+    function renderThread() {
+        messages.forEach(function (msg) {
+            if (msg.isAdmin) {
+                appendAdminMessage(msg.text);
+            } else if (!msg.isUser) {
+                splitIntoChunks(msg.text, 120).forEach(function (chunk) {
+                    appendMessageDOM(chunk, false, false);
+                });
+            } else {
+                appendMessageDOM(msg.text, true, false);
+            }
+        });
+        if (messagesContainer) {
+            setTimeout(function () {
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 0);
+        }
+    }
+
     function saveSession() {
         if (!hasConsent()) return;
         try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            localStorage.setItem(threadKey(currentAgentId), JSON.stringify({
                 messages: messages,
                 responseId: responseId,
+                sessionId: sessionId,
                 agentId: currentAgentId,
             }));
+            // Remember the last active agent so boot restores the right thread.
+            if (config.multiAgent && currentAgentId) {
+                localStorage.setItem(STORAGE_KEY + '_agent', String(currentAgentId));
+            }
         } catch (e) {}
     }
 
     function restoreSession() {
         if (!hasConsent()) return;
         try {
-            var saved = localStorage.getItem(STORAGE_KEY);
-            if (!saved) return;
-            var data = JSON.parse(saved);
-            messages = data.messages || [];
-            responseId = data.responseId || null;
+            // Which agent's thread to restore on boot. Single-agent: the one
+            // already auto-selected in buildDOM. Multi-agent: the last one the
+            // visitor used (if any) — otherwise the selector shows on open.
+            var agentId = currentAgentId;
+            if (config.multiAgent) {
+                var savedAgent = localStorage.getItem(STORAGE_KEY + '_agent');
+                agentId = savedAgent ? parseInt(savedAgent) : null;
+                if (!agentId) return;
+            }
 
-            // Restore agent selection
-            if (data.agentId) {
-                currentAgentId = data.agentId;
-                var agent = findAgentById(currentAgentId);
-                if (agent) {
-                    var ac = getAgentConfig(agent);
-                    var titleEl = document.getElementById('growthai-chat-header-title');
-                    var headerEl = document.getElementById('growthai-chat-header');
-                    var iconEl = document.getElementById('growthai-chat-header-icon');
-                    if (titleEl) titleEl.textContent = ac.title;
-                    if (iconEl && agent.icon) iconEl.innerHTML = agent.icon;
-                    if (headerEl) headerEl.style.backgroundColor = hexToRgba(ac.chatColor, 0.3);
-                    if (sendBtn) sendBtn.style.backgroundColor = ac.chatColor;
-                    document.documentElement.style.setProperty('--growthai-chat-color', ac.chatColor);
-                    config._activeWelcomeTitle = ac.welcomeTitle;
-                    config._activeWelcomeMessage = ac.welcomeMessage;
-                }
+            var t = loadThread(agentId);
+            if (!t) return;
+
+            messages = t.messages;
+            responseId = t.responseId;
+            if (t.sessionId) sessionId = t.sessionId;
+
+            if (config.multiAgent) {
+                currentAgentId = agentId;
+                applyAgentTheme(agentId);
+            } else if (t.agentId) {
+                currentAgentId = t.agentId;
+                applyAgentTheme(t.agentId);
             }
 
             if (messages.length > 0) {
                 welcomeSent = true;
                 handoffLastIndex = messages.length;
-                messages.forEach(function (msg) {
-                    if (msg.isAdmin) {
-                        appendAdminMessage(msg.text);
-                    } else if (!msg.isUser) {
-                        var chunks = splitIntoChunks(msg.text, 120);
-                        chunks.forEach(function (chunk) {
-                            appendMessageDOM(chunk, false, false);
-                        });
-                    } else {
-                        appendMessageDOM(msg.text, true, false);
-                    }
-                });
-                if (messagesContainer) {
-                    // Scroll straight to the latest message so returning
-                    // visitors don't land at the top of a long thread.
-                    setTimeout(function () {
-                        messagesContainer.scrollTop = messagesContainer.scrollHeight;
-                    }, 0);
-                }
+                renderThread();
             }
         } catch (e) {}
     }
@@ -899,35 +958,41 @@
         showTyping();
         setTimeout(function () {
             hideTyping();
+            messages.push({ text: wTitle, isUser: false });
             appendMessageDOM(wTitle, false);
+            saveSession();
 
             showTyping();
             setTimeout(function () {
                 hideTyping();
+                messages.push({ text: wMessage, isUser: false });
                 appendMessageDOM(wMessage, false);
+                saveSession();
             }, 800);
         }, 600);
     }
 
     function resetChat() {
+        // Clear only the CURRENT agent's thread (multi-agent) or the single
+        // thread (single-agent). Other agents' conversations stay intact.
+        try { localStorage.removeItem(threadKey(currentAgentId)); } catch (e) {}
         messages = [];
         responseId = null;
         welcomeSent = false;
-        messagesContainer.innerHTML = '';
-        try {
-            localStorage.removeItem(STORAGE_KEY);
-            localStorage.removeItem(SESSION_KEY);
-            localStorage.removeItem(STORAGE_KEY + '_agent');
-        } catch (e) {}
-        sessionId = getOrCreateSessionId();
+        handoffLastIndex = 0;
+        if (messagesContainer) messagesContainer.innerHTML = '';
 
-        // Multi-agent: go back to selector
+        // Multi-agent: forget the last agent and go back to the selector.
         if (config.multiAgent && selectorPanel) {
+            try { localStorage.removeItem(STORAGE_KEY + '_agent'); } catch (e) {}
             currentAgentId = null;
             showAgentSelector();
             return;
         }
 
+        // Single-agent: reset the shared session and re-welcome.
+        try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+        sessionId = getOrCreateSessionId();
         sendWelcomeMessages();
     }
 
@@ -1092,6 +1157,13 @@
         showTyping();
 
         var body = { message: text, session_id: sessionId };
+        // Tell the server which agent should answer. Free single-agent installs
+        // ignore this field; Pro's `global_ai_chat_resolve_request_agent` filter
+        // uses it to pick the right agent's prompt/tools. Without it the server
+        // falls back to the default agent and every agent sounds the same.
+        if (currentAgentId) {
+            body.agent_id = currentAgentId;
+        }
         if (responseId) {
             body.previous_response_id = responseId;
         }
