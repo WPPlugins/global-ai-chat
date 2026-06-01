@@ -220,7 +220,7 @@ class GrowthAI_Frontend {
                 'animation'       => get_option('growthai_widget_animation', 'fade'),
                 'autoOpenDelay'   => intval(get_option('growthai_widget_auto_open_delay', 0)),
                 'proactiveMessage' => get_option('growthai_widget_proactive_message', ''),
-                'proactiveDelay'  => intval(get_option('growthai_widget_proactive_delay', 10)),
+                'proactiveDelay'  => intval(get_option('growthai_widget_proactive_delay', 5)),
                 'theme'           => get_option('growthai_widget_theme', 'dark'),
             ];
         } else {
@@ -247,7 +247,7 @@ class GrowthAI_Frontend {
                 'animation'       => get_option('growthai_widget_animation', 'fade'),
                 'autoOpenDelay'   => intval(get_option('growthai_widget_auto_open_delay', 0)),
                 'proactiveMessage' => get_option('growthai_widget_proactive_message', ''),
-                'proactiveDelay'  => intval(get_option('growthai_widget_proactive_delay', 10)),
+                'proactiveDelay'  => intval(get_option('growthai_widget_proactive_delay', 5)),
                 'theme'           => get_option('growthai_widget_theme', 'dark'),
             ];
         }

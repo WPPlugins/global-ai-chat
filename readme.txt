@@ -4,7 +4,7 @@ Tags: chatbot, ai, openai, assistant, chat
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 3.6.12
+Stable tag: 3.6.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -95,6 +95,13 @@ Implications:
 * Old browsers without the Web Crypto API fall back to `Math.random()` — a worse entropy source. We surface this in the JS for transparency; if your audience relies on legacy browsers, factor that into your threat model.
 
 == Changelog ==
+
+= 3.6.13 =
+* Balao de chamada no icone: o "Titulo de boas-vindas" passa a ser o texto de
+  um balao que aparece junto ao icone do chat para chamar a atencao do
+  visitante (aparece apos alguns segundos, dispensavel, abre o chat ao clicar).
+* A "Mensagem de boas-vindas" passa a ser a primeira mensagem dentro do chat e
+  o campo aceita varias linhas (multi-linha).
 
 = 3.6.12 =
 * Lead capture: the name-extraction fallback used to require a

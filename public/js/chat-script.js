@@ -679,14 +679,19 @@
                 }, config.autoOpenDelay * 1000);
             }
 
-            // Advanced widget: proactive message bubble
-            if (btn && config.proactiveMessage && !isOpen) {
-                var proDelay = (config.proactiveDelay || 10) * 1000;
+            // Attention bubble on the launcher icon — fed by the welcome TITLE
+            // (per-agent override or global). Appears after a short delay,
+            // dismissible, and opens the chat on click.
+            var proText = config._activeWelcomeTitle || config.welcomeTitle || '';
+            if (btn && proText && !isOpen) {
+                var proDelay = (config.proactiveDelay || 5) * 1000;
                 setTimeout(function () {
                     if (isOpen) return;
+                    var txt = config._activeWelcomeTitle || config.welcomeTitle || '';
+                    if (!txt) return;
                     var bubble = document.createElement('div');
                     bubble.id = 'growthai-proactive-bubble';
-                    bubble.innerHTML = '<span>' + escapeText(config.proactiveMessage) + '</span><button type="button" aria-label="Fechar">&times;</button>';
+                    bubble.innerHTML = '<span>' + escapeText(txt) + '</span><button type="button" aria-label="Fechar">&times;</button>';
                     btn.parentNode.appendChild(bubble);
                     // Position near the button
                     var hPos = config.iconHorizontal || 'right';
@@ -952,23 +957,16 @@
         // Never send welcome if there are already messages (restored session)
         if (messages.length > 0) { welcomeSent = true; return; }
 
-        var wTitle = config._activeWelcomeTitle || config.welcomeTitle || 'Como posso ajuda-lo hoje?';
+        // The welcome TITLE drives the attention bubble on the launcher icon;
+        // the chat opens with the welcome MESSAGE as the first message.
         var wMessage = config._activeWelcomeMessage || config.welcomeMessage || 'Envie uma mensagem e farei o meu melhor para o ajudar!';
 
         showTyping();
         setTimeout(function () {
             hideTyping();
-            messages.push({ text: wTitle, isUser: false });
-            appendMessageDOM(wTitle, false);
+            messages.push({ text: wMessage, isUser: false });
+            appendMessageDOM(wMessage, false);
             saveSession();
-
-            showTyping();
-            setTimeout(function () {
-                hideTyping();
-                messages.push({ text: wMessage, isUser: false });
-                appendMessageDOM(wMessage, false);
-                saveSession();
-            }, 800);
         }, 600);
     }
 
@@ -1043,6 +1041,7 @@
             bubble.textContent = text;
         } else {
             bubble.setAttribute('data-agent', getAgentName());
+            bubble.style.whiteSpace = 'pre-wrap'; // honour multi-line welcome message
             bubble.innerHTML = sanitizeHTML(text);
         }
 

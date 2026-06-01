@@ -788,7 +788,7 @@ class GrowthAI_Admin_Agents {
                 'chat_color'       => sanitize_hex_color($fields['chat_color'] ?? '') ?: '',
                 'chat_title'       => sanitize_text_field($fields['chat_title'] ?? ''),
                 'welcome_title'    => sanitize_text_field($fields['welcome_title'] ?? ''),
-                'welcome_message'  => sanitize_text_field($fields['welcome_message'] ?? ''),
+                'welcome_message'  => sanitize_textarea_field($fields['welcome_message'] ?? ''),
                 'icon_type'        => sanitize_text_field($fields['icon_type'] ?? 'preset'),
                 'icon_preset'      => sanitize_text_field($fields['icon_preset'] ?? 'chat-bubble'),
                 'icon_custom'      => esc_url_raw($fields['icon_custom'] ?? ''),

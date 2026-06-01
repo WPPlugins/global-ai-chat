@@ -244,7 +244,7 @@ class GrowthAI_Admin_Settings {
                 ]);
                 register_setting($this->option_group, 'growthai_welcome_message', [
                     'type' => 'string',
-                    'sanitize_callback' => 'sanitize_text_field',
+                    'sanitize_callback' => 'sanitize_textarea_field',
                     'default' => 'Envie uma mensagem e farei o meu melhor para o ajudar!',
                 ]);
                 register_setting($this->option_group, 'growthai_icon_type', [
@@ -872,16 +872,15 @@ class GrowthAI_Admin_Settings {
                            value="<?php echo esc_attr($chat_title); ?>" style="width:100%;max-width:400px;" />
                 </div>
                 <div class="growthai-field-group">
-                    <label class="growthai-field-label" for="growthai_welcome_title"><?php esc_html_e('Titulo de Boas-vindas', 'global-ai-chat'); ?></label>
+                    <label class="growthai-field-label" for="growthai_welcome_title"><?php esc_html_e('Balao de chamada (icone)', 'global-ai-chat'); ?></label>
                     <input type="text" name="growthai_welcome_title" id="growthai_welcome_title"
                            value="<?php echo esc_attr($welcome_title); ?>" style="width:100%;max-width:400px;" />
-                    <p class="description"><?php esc_html_e('Titulo exibido quando o chat abre sem mensagens.', 'global-ai-chat'); ?></p>
+                    <p class="description"><?php esc_html_e('Texto do balao que aparece junto ao icone do chat para chamar a atencao do visitante.', 'global-ai-chat'); ?></p>
                 </div>
                 <div class="growthai-field-group">
-                    <label class="growthai-field-label" for="growthai_welcome_message"><?php esc_html_e('Mensagem de Boas-vindas', 'global-ai-chat'); ?></label>
-                    <input type="text" name="growthai_welcome_message" id="growthai_welcome_message"
-                           value="<?php echo esc_attr($welcome_message); ?>" style="width:100%;" />
-                    <p class="description"><?php esc_html_e('Texto abaixo do titulo de boas-vindas.', 'global-ai-chat'); ?></p>
+                    <label class="growthai-field-label" for="growthai_welcome_message"><?php esc_html_e('Mensagem inicial do chat', 'global-ai-chat'); ?></label>
+                    <textarea name="growthai_welcome_message" id="growthai_welcome_message" rows="3" style="width:100%;"><?php echo esc_textarea($welcome_message); ?></textarea>
+                    <p class="description"><?php esc_html_e('Primeira mensagem mostrada quando o chat abre. Aceita varias linhas.', 'global-ai-chat'); ?></p>
                 </div>
             </div>
 

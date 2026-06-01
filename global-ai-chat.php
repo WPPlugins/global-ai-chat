@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Global AI Chat
  * Description: Chat com IA para o seu site WordPress. Configure o agente, modelo, aparência e base de conhecimento.
- * Version: 3.6.12
+ * Version: 3.6.13
  * Author: Global AI
  * Author URI: https://globalai.software/
  * License: GPL-2.0-or-later
@@ -32,7 +32,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('GROWTHAI_CHAT_VERSION', '3.6.12');
+define('GROWTHAI_CHAT_VERSION', '3.6.13');
 define('GROWTHAI_CHAT_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('GROWTHAI_CHAT_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('GROWTHAI_CHAT_BASENAME', plugin_basename(__FILE__));
