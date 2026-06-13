@@ -531,7 +531,7 @@
     position: relative;
 }
 .growthai-msg-bubble-admin::before {
-    content: 'Atendente';
+    content: attr(data-attendant);
     display: block;
     font-size: 9px;
     font-weight: 700;

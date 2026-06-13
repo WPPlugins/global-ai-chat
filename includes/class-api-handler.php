@@ -134,7 +134,10 @@ class GrowthAI_API_Handler {
                 $admin_msgs = [];
                 for ($i = $last_seen; $i < count($db_msgs); $i++) {
                     if (isset($db_msgs[$i]['role']) && $db_msgs[$i]['role'] === 'admin') {
-                        $admin_msgs[] = $db_msgs[$i]['content'];
+                        $admin_msgs[] = [
+                            'content' => $db_msgs[$i]['content'],
+                            'name'    => $db_msgs[$i]['name'] ?? '',
+                        ];
                     }
                 }
 

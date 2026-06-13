@@ -118,6 +118,7 @@ class GrowthAI_Live_Chat {
                 $new_messages[] = [
                     'content' => $messages[$i]['content'],
                     'time'    => $messages[$i]['time'] ?? '',
+                    'name'    => $messages[$i]['name'] ?? '',
                     'index'   => $i,
                 ];
             }
@@ -160,6 +161,7 @@ class GrowthAI_Live_Chat {
             if (isset($all_msgs[$i]['role']) && $all_msgs[$i]['role'] === 'admin') {
                 $new_admin[] = [
                     'content' => $all_msgs[$i]['content'],
+                    'name'    => $all_msgs[$i]['name'] ?? '',
                     'index'   => $i,
                 ];
             }

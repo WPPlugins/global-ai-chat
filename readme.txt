@@ -4,30 +4,50 @@ Tags: chatbot, ai, openai, assistant, chat
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 3.6.13
+Stable tag: 3.6.16
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-AI-powered chat widget for WordPress using OpenAI. Bring your own OpenAI key, fully functional out of the box, no license required.
+Add a friendly AI chat assistant to WordPress. It greets visitors, answers questions and captures leads — free, using your own OpenAI key.
 
 == Description ==
 
-Global AI Chat adds an AI-powered chat widget to your WordPress site. Visitors interact with a chatbot backed by OpenAI's models; you use your own OpenAI account (and are billed directly by OpenAI for the usage).
+**Global AI Chat puts a helpful AI assistant on your website that talks to your visitors 24/7.** It welcomes people, answers their questions in plain language, points them to the right page, and quietly turns those conversations into leads — so you capture interest even while you sleep.
 
-**All features are free and fully functional.** The plugin does not lock, limit, or time-restrict any built-in functionality.
+It runs on OpenAI's models using *your own* OpenAI key, so you stay in control and OpenAI bills you directly for what you use. No middle-man, no monthly plugin fee.
 
-Features included:
+**Everything here is free and fully functional** — no trials, no locked buttons, no time limits, no "upgrade to continue".
 
-* Floating chat widget with customizable colours, icons, position and animation
-* Shortcode `[growthai_chat]` to embed the chat inline on any page
-* Gutenberg block, Elementor widget, Divi module, Beaver Builder module, WPBakery element
-* One agent profile (SDR, Support or FAQ) with custom prompt
-* Lead collection tool calls (name, email, phone, company and custom fields)
-* Visitor request for human contact triggers an admin notification (no live takeover in Free)
-* GDPR-ready: optional cookie consent banner and opt-in uninstall data deletion
-* Multi-language chat — widget auto-detects the visitor's browser locale
+= Why you'll like it =
 
-**Want multi-agent setup, live chat takeover from wp-admin, page/post auto-sync, Google Calendar booking, webhooks, AI prompt generator, mobile app, managed tokens, auto-updates or analytics?** The companion Pro addon is distributed separately at https://globalai.software/. It layers extra UI and SaaS-backed services on top of the free plugin without replacing it — if you ever deactivate Pro, the free plugin keeps working.
+* **Up and running in minutes** — paste your OpenAI key, pick a personality (Support, Sales/SDR or FAQ), and you're live.
+* **Looks like part of your brand** — customise colours, icon, position and the welcome message.
+* **Turns chats into leads** — the assistant naturally collects name, email, phone, company and any custom field you want, and saves them for you.
+* **Works everywhere you build** — a floating widget, the `[growthai_chat]` shortcode, plus blocks for Gutenberg, Elementor, Divi, Beaver Builder and WPBakery.
+* **Speaks your visitor's language** — automatically replies in the visitor's browser language.
+* **Knows your content** — upload documents so the assistant answers from your own material, not guesses.
+* **Privacy-friendly** — optional cookie-consent banner and a one-click "delete all my data on uninstall" switch. Your conversations stay in your own database.
+
+= Go further with Global AI Chat Pro =
+
+When you're ready to scale, the optional **Global AI Chat Pro** add-on builds right on top of this free plugin. It's a separate download — learn more at https://globalai.software/plugin-global-ai-chat. Install it and everything you already set up keeps working; remove it and the free plugin carries on exactly as before. Nothing to migrate, nothing to lose.
+
+Pro unlocks the features businesses ask for most:
+
+* **Live human takeover** — jump into any conversation from the **iOS & Android app** and reply as a real person, with push notifications the moment a visitor needs you.
+* **One app for all your sites** — the mobile app manages **multiple WordPress sites from a single login**, so agencies and multi-brand teams handle every conversation in one place.
+* **Voice calls** — let a visitor start a **voice call** with your team straight from the chat, answered live in the app.
+* **Unlimited agents** — run separate assistants for sales, support, FAQ and more, each with its own prompt, look and knowledge.
+* **No OpenAI key needed** — switch to managed AI billed by simple token packs, with access to top models — perfect if you'd rather not manage an OpenAI account.
+* **Auto-sync your whole site** — pages, posts and WooCommerce products are indexed automatically so the assistant always answers with up-to-date info.
+* **AI Prompt Generator** — a guided wizard writes a high-quality agent prompt for you in a couple of minutes.
+* **Booking built in** — connect Google Calendar and let the assistant schedule meetings.
+* **Send leads anywhere** — outbound webhooks push every captured lead to your CRM or automation tool.
+* **Never miss a lead** — instant email + mobile push the moment someone becomes a lead.
+* **White-label** — remove the "Powered by" badge and make the widget fully your own.
+* **One-click auto-updates** and **conversation analytics**.
+
+See the screenshots below for a look at both the free widget and the Pro features.
 
 == Installation ==
 
@@ -94,7 +114,34 @@ Implications:
 * If the visitor clears their browser storage, the next page load gets a fresh token and a fresh conversation.
 * Old browsers without the Web Crypto API fall back to `Math.random()` — a worse entropy source. We surface this in the JS for transparency; if your audience relies on legacy browsers, factor that into your threat model.
 
+== Screenshots ==
+
+1. The AI chat widget answering a visitor and capturing their email — live on your site.
+2. Set up your assistant in minutes — name, type, model and automatic content sync.
+3. Auto-sync your pages, posts and WooCommerce products — processed one at a time, so even large sites never time out (Pro).
+4. Pro mobile app — take over any conversation and reply as a human, in real time.
+5. Pro mobile app — every conversation from all your sites in one inbox.
+6. Pro mobile app — per-site push notifications and attendant settings.
+
 == Changelog ==
+
+= 3.6.16 =
+* Agents admin: the **Configuracao** tab now delegates extra-field collection
+  to add-ons via the `growthai:collect-agent-fields` event (the same pattern the
+  Leads tab already uses), so optional fields contributed by the separate Pro
+  addon persist correctly. No behaviour change for the free plugin on its own.
+* readme: rewrote the description to be clearer and less technical, and added a
+  Screenshots section.
+
+= 3.6.15 =
+* Fix: o nome do atendente nao aparecia no widget (ficava "Atendente") porque
+  o poll de live-chat por admin-ajax nao incluia o campo `name`. Agora inclui,
+  e o nome por mensagem aparece tambem no widget do visitante.
+
+= 3.6.14 =
+* Mensagens de humano mostram o NOME do atendente (por mensagem), em vez de um
+  "Atendente" generico — no widget do visitante e no painel "Conversas". Cada
+  mensagem guarda quem a enviou, criando um historico de quem disse o que.
 
 = 3.6.13 =
 * Balao de chamada no icone: o "Titulo de boas-vindas" passa a ser o texto de

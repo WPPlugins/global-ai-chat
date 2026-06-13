@@ -614,8 +614,8 @@
                             var key = m.content + '|' + m.index;
                             if (adminMsgsSeen[key]) return;
                             adminMsgsSeen[key] = true;
-                            appendAdminMessage(m.content);
-                            messages.push({ text: m.content, isUser: false, isAdmin: true });
+                            appendAdminMessage(m.content, m.name);
+                            messages.push({ text: m.content, isUser: false, isAdmin: true, name: m.name });
                         });
                         saveSession();
                     }
@@ -833,7 +833,7 @@
     function renderThread() {
         messages.forEach(function (msg) {
             if (msg.isAdmin) {
-                appendAdminMessage(msg.text);
+                appendAdminMessage(msg.text, msg.name);
             } else if (!msg.isUser) {
                 splitIntoChunks(msg.text, 120).forEach(function (chunk) {
                     appendMessageDOM(chunk, false, false);
@@ -1203,9 +1203,9 @@
                         inHandoff = true;
                         handoffLastIndex = result.data.msg_count || handoffLastIndex;
                         if (result.data.admin_messages && result.data.admin_messages.length > 0) {
-                            result.data.admin_messages.forEach(function (txt) {
-                                appendAdminMessage(txt);
-                                messages.push({ text: txt, isUser: false, isAdmin: true });
+                            result.data.admin_messages.forEach(function (m) {
+                                appendAdminMessage(m.content, m.name);
+                                messages.push({ text: m.content, isUser: false, isAdmin: true, name: m.name });
                             });
                         }
                         saveSession();
@@ -1265,12 +1265,15 @@
     var inHandoff = false;
     var adminMsgsSeen = {}; // track by content+time to avoid duplicates
 
-    function appendAdminMessage(text) {
+    function appendAdminMessage(text, name) {
         var msgDiv = document.createElement('div');
         msgDiv.className = 'growthai-msg growthai-msg-admin';
         msgDiv.style.animation = 'growthai-fade-in 0.3s ease-out';
         var bubble = document.createElement('div');
         bubble.className = 'growthai-msg-bubble growthai-msg-bubble-admin';
+        // Per-message attendant name → label (history of who said what).
+        // Empty falls back to "Atendente" via the CSS default below.
+        bubble.setAttribute('data-attendant', (name && String(name).trim()) ? String(name) : 'Atendente');
         bubble.innerHTML = sanitizeHTML(text);
         msgDiv.appendChild(bubble);
         messagesContainer.appendChild(msgDiv);
@@ -1310,8 +1313,8 @@
                     var key = m.content + '|' + (m.time || m.index);
                     if (adminMsgsSeen[key]) return;
                     adminMsgsSeen[key] = true;
-                    appendAdminMessage(m.content);
-                    messages.push({ text: m.content, isUser: false, isAdmin: true });
+                    appendAdminMessage(m.content, m.name);
+                    messages.push({ text: m.content, isUser: false, isAdmin: true, name: m.name });
                 });
                 saveSession();
             }

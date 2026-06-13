@@ -134,7 +134,7 @@
             var html = leadHtml;
             response.data.messages.forEach(function (msg) {
                 var cls = msg.role === 'user' ? 'user' : (msg.role === 'admin' ? 'admin' : 'ai');
-                var label = msg.role === 'user' ? 'Visitante' : (msg.role === 'admin' ? 'Atendente' : 'Agente');
+                var label = msg.role === 'user' ? 'Visitante' : (msg.role === 'admin' ? (msg.name || 'Atendente') : 'Agente');
                 var extraStyle = msg.role === 'admin' ? 'background:#fef3c7;border:1px solid #fde68a;' : '';
                 html += '<div class="growthai-conv-msg growthai-conv-msg-' + cls + '">' +
                     '<div class="growthai-conv-msg-label">' + label + ' • ' + formatDate(msg.time) + '</div>' +

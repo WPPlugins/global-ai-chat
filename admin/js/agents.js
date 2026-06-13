@@ -26,6 +26,11 @@
                     msgEl.html('<div class="notice notice-error" style="margin:0;"><p>O nome do agente e obrigatorio.</p></div>').show();
                     return;
                 }
+                // Let Pro/extensions contribute extra config-tab fields (e.g.
+                // the auto-sync checkboxes rendered by the Pro addon) so they
+                // persist. Free owns the fields above; add-ons merge the rest.
+                var configExtras = $(document).triggerHandler('growthai:collect-agent-fields', [tab]) || {};
+                $.extend(fields, configExtras);
             } else if (tab === 'prompt') {
                 fields = { prompt: $('#agent-prompt').val() || '' };
             } else if (tab === 'kb') {
