@@ -4,7 +4,7 @@ Tags: chatbot, ai, openai, assistant, chat
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 3.6.16
+Stable tag: 3.6.17
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,6 +124,12 @@ Implications:
 6. Pro mobile app — per-site push notifications and attendant settings.
 
 == Changelog ==
+
+= 3.6.17 =
+* Translations: the admin and widget now follow the site language — Portuguese
+  or Spanish when the site is in those languages, English everywhere else
+  (instead of always showing Portuguese). The bundled en_US/pt_PT/es_ES
+  catalogs are loaded explicitly and a locale map picks the right one.
 
 = 3.6.16 =
 * Agents admin: the **Configuracao** tab now delegates extra-field collection

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Global AI Chat
  * Description: Chat com IA para o seu site WordPress. Configure o agente, modelo, aparência e base de conhecimento.
- * Version: 3.6.16
+ * Version: 3.6.17
  * Author: Global AI
  * Author URI: https://globalai.software/
  * License: GPL-2.0-or-later
@@ -32,14 +32,29 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('GROWTHAI_CHAT_VERSION', '3.6.16');
+define('GROWTHAI_CHAT_VERSION', '3.6.17');
 define('GROWTHAI_CHAT_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('GROWTHAI_CHAT_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('GROWTHAI_CHAT_BASENAME', plugin_basename(__FILE__));
 
-// Translations: WordPress auto-loads them since WP 4.6 from WP_LANG_DIR/plugins/
-// (translate.wordpress.org delivery). Bundled .po/.mo in our /languages are not
-// auto-loaded by core; submit them to translate.wordpress.org post-publish.
+// Translations. Source strings are Portuguese; the bundled catalog ships
+// en_US, pt_PT and es_ES. We map the site locale → the closest shipped
+// catalog and default everything else to English (Portuguese site → PT,
+// Spanish site → ES, anything else → English), then load the bundled files
+// explicitly so the behaviour doesn't depend on translate.wordpress.org.
+add_filter('plugin_locale', function ($locale, $domain) {
+    if ($domain !== 'global-ai-chat') {
+        return $locale;
+    }
+    $l = strtolower((string) $locale);
+    if (strpos($l, 'pt') === 0) return 'pt_PT';
+    if (strpos($l, 'es') === 0) return 'es_ES';
+    return 'en_US';
+}, 10, 2);
+
+add_action('init', function () {
+    load_plugin_textdomain('global-ai-chat', false, dirname(GROWTHAI_CHAT_BASENAME) . '/languages');
+});
 
 require_once GROWTHAI_CHAT_PLUGIN_DIR . 'includes/class-encryption.php';
 require_once GROWTHAI_CHAT_PLUGIN_DIR . 'includes/class-api-key.php';
