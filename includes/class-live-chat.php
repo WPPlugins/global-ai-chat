@@ -95,6 +95,10 @@ class GrowthAI_Live_Chat {
     }
 
     public function handle_visitor_poll( $request ) {
+        // Live data: never let a page cache (LiteSpeed, Varnish, CDN) store it.
+        nocache_headers();
+        // LiteSpeed Cache's own hook, so it can't carry our prefix.
+        do_action('litespeed_control_set_nocache', 'live chat state'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
         $session_id = sanitize_text_field($request->get_param('session_id') ?? '');
         $last_index = intval($request->get_param('last_index') ?? 0);
 

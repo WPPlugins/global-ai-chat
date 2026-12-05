@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global AI Chat 3.6.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/global-ai-chat\n"
-"POT-Creation-Date: 2026-06-14T11:51:04+00:00\n"
+"POT-Creation-Date: 2026-12-05T19:43:44+00:00\n"
 "Language: es_ES\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -331,7 +331,7 @@ msgstr "Tamaño"
 msgid "Desconsiderado"
 msgstr "Descartado"
 
-#: includes/class-admin-agents.php:609 includes/class-conversations.php:1281
+#: includes/class-admin-agents.php:609 includes/class-conversations.php:1282
 msgid "Eliminar"
 msgstr "Eliminar"
 
@@ -386,8 +386,8 @@ msgstr "Eliminar"
 #: includes/class-admin-agents.php:754 includes/class-admin-agents.php:947
 #: includes/class-admin-settings.php:1191
 #: includes/class-admin-settings.php:1267
-#: includes/class-admin-settings.php:1293 includes/class-conversations.php:1345
-#: includes/class-conversations.php:1417
+#: includes/class-admin-settings.php:1293 includes/class-conversations.php:1346
+#: includes/class-conversations.php:1418
 msgid "Sem permissoes."
 msgstr "Sin permisos."
 
@@ -424,6 +424,24 @@ msgstr "Sincronizar ahora"
 #: includes/class-admin-settings.php:117 includes/class-admin-settings.php:118
 msgid "Configuracoes"
 msgstr "Ajustes"
+
+#: includes/class-admin-settings.php:243 includes/class-admin-settings.php:826
+#: includes/class-frontend.php:211 includes/class-frontend.php:238
+#: includes/class-frontend.php:284
+msgid "Como posso ajuda-lo hoje?"
+msgstr "¿En qué puedo ayudarte hoy?"
+
+#: includes/class-admin-settings.php:248 includes/class-admin-settings.php:827
+#: includes/class-frontend.php:212 includes/class-frontend.php:239
+#: includes/class-frontend.php:285
+msgid "Envie uma mensagem e farei o meu melhor para o ajudar!"
+msgstr "¡Envía un mensaje y haré todo lo posible por ayudarte!"
+
+#: includes/class-admin-settings.php:268 includes/class-admin-settings.php:825
+#: includes/class-frontend.php:206 includes/class-frontend.php:233
+#: includes/class-frontend.php:283
+msgid "Assistente IA"
+msgstr "Asistente IA"
 
 #: includes/class-admin-settings.php:408
 msgid "Campo padrao"
@@ -613,18 +631,6 @@ msgstr ""
 "Incluye: tabla de conversaciones, agentes, todos los ajustes (growthai_*), "
 "transients y cron jobs. Irreversible."
 
-#: includes/class-admin-settings.php:825
-msgid "Assistente IA"
-msgstr "Asistente IA"
-
-#: includes/class-admin-settings.php:826
-msgid "Como posso ajuda-lo hoje?"
-msgstr "¿En qué puedo ayudarte hoy?"
-
-#: includes/class-admin-settings.php:827
-msgid "Envie uma mensagem e farei o meu melhor para o ajudar!"
-msgstr "¡Envía un mensaje y haré todo lo posible por ayudarte!"
-
 #: includes/class-admin-settings.php:833
 msgid "Icone do Botao"
 msgstr "Icono del botón"
@@ -657,7 +663,9 @@ msgstr "Burbuja de llamada (icono)"
 msgid ""
 "Texto do balao que aparece junto ao icone do chat para chamar a atencao do "
 "visitante."
-msgstr "Texto de la burbuja que aparece junto al icono del chat para llamar la atención del visitante."
+msgstr ""
+"Texto de la burbuja que aparece junto al icono del chat para llamar la "
+"atención del visitante."
 
 #: includes/class-admin-settings.php:881
 msgid "Mensagem inicial do chat"
@@ -665,7 +673,8 @@ msgstr "Mensaje inicial del chat"
 
 #: includes/class-admin-settings.php:883
 msgid "Primeira mensagem mostrada quando o chat abre. Aceita varias linhas."
-msgstr "El primer mensaje que se muestra al abrir el chat. Admite varias líneas."
+msgstr ""
+"El primer mensaje que se muestra al abrir el chat. Admite varias líneas."
 
 #: includes/class-admin-settings.php:896 includes/class-admin-settings.php:969
 msgid "Preview"
@@ -798,7 +807,7 @@ msgstr "Aceptar"
 msgid "Recusar"
 msgstr "Rechazar"
 
-#: includes/class-admin-settings.php:1035
+#: includes/class-admin-settings.php:1035 includes/class-frontend.php:293
 msgid "Ver cookies"
 msgstr "Ver cookies"
 
@@ -834,11 +843,11 @@ msgstr "Finalidad"
 msgid "Descrição"
 msgstr "Descripción"
 
-#: includes/class-admin-settings.php:1065
+#: includes/class-admin-settings.php:1065 includes/class-frontend.php:303
 msgid "Essencial"
 msgstr "Esencial"
 
-#: includes/class-admin-settings.php:1065
+#: includes/class-admin-settings.php:1065 includes/class-frontend.php:304
 msgid "Funcional"
 msgstr "Funcional"
 
@@ -1073,7 +1082,7 @@ msgstr ""
 "guárdalos con save_lead_info antes de intentar agendar."
 
 #. translators: %s: unknown function name returned by the model
-#: includes/class-api-handler.php:393 includes/class-conversations.php:916
+#: includes/class-api-handler.php:393 includes/class-conversations.php:917
 #, php-format
 msgid "Funcao desconhecida: %s"
 msgstr "Función desconocida: %s"
@@ -1165,82 +1174,150 @@ msgstr "Lead captado"
 msgid "Reuniao agendada"
 msgstr "Reunión agendada"
 
-#: includes/class-conversations.php:559
+#: includes/class-conversations.php:560
 msgid "Nenhuma informacao valida fornecida."
 msgstr "No se ha proporcionado información válida."
 
-#: includes/class-conversations.php:672
+#: includes/class-conversations.php:673
 msgid "Pedido de contacto humano registado."
 msgstr "Solicitud de contacto humano registrada."
 
-#: includes/class-conversations.php:879
+#: includes/class-conversations.php:880
 msgid "Sessao nao identificada."
 msgstr "Sesión no identificada."
 
-#: includes/class-conversations.php:908
+#: includes/class-conversations.php:909
 msgid "reason_key obrigatorio."
 msgstr "reason_key obligatorio."
 
-#: includes/class-conversations.php:1135 includes/class-conversations.php:1136
-#: includes/class-conversations.php:1184 includes/class-conversations.php:1192
+#: includes/class-conversations.php:1136 includes/class-conversations.php:1137
+#: includes/class-conversations.php:1185 includes/class-conversations.php:1193
 msgid "Conversas"
 msgstr "Conversaciones"
 
-#: includes/class-conversations.php:1199
+#: includes/class-conversations.php:1200
 msgid "Ainda nao existem conversas."
 msgstr "Todavía no hay conversaciones."
 
-#: includes/class-conversations.php:1205
+#: includes/class-conversations.php:1206
 msgid "Visitante anónimo"
 msgstr "Visitante anónimo"
 
-#: includes/class-conversations.php:1234
+#: includes/class-conversations.php:1235
 msgid "atras"
 msgstr "hace"
 
-#: includes/class-conversations.php:1236
+#: includes/class-conversations.php:1237
 msgid "Atendimento ativo"
 msgstr "Atención activa"
 
-#: includes/class-conversations.php:1238
+#: includes/class-conversations.php:1239
 msgid "Pediu humano"
 msgstr "Solicitó humano"
 
-#: includes/class-conversations.php:1241
+#: includes/class-conversations.php:1242
 msgid "Nao lida"
 msgstr "No leída"
 
-#: includes/class-conversations.php:1251
+#: includes/class-conversations.php:1252
 msgid "Anterior"
 msgstr "Anterior"
 
 #. translators: 1: current page number, 2: total page count
-#: includes/class-conversations.php:1256
+#: includes/class-conversations.php:1257
 #, php-format
 msgid "Pagina %1$d de %2$d"
 msgstr "Página %1$d de %2$d"
 
-#: includes/class-conversations.php:1260
+#: includes/class-conversations.php:1261
 msgid "Seguinte"
 msgstr "Siguiente"
 
-#: includes/class-conversations.php:1270
+#: includes/class-conversations.php:1271
 msgid "Selecione uma conversa para ver as mensagens."
 msgstr "Selecciona una conversación para ver los mensajes."
 
-#: includes/class-conversations.php:1352
+#: includes/class-conversations.php:1353
 msgid "Conversa nao encontrada."
 msgstr "Conversación no encontrada."
 
-#: includes/class-conversations.php:1423
+#: includes/class-conversations.php:1424
 msgid "Conversa eliminada."
 msgstr "Conversación eliminada."
 
-#: includes/class-conversations.php:1425
+#: includes/class-conversations.php:1426
 msgid "Erro ao eliminar."
 msgstr "Error al eliminar."
 
-#: includes/class-live-chat.php:102
+#: includes/class-frontend.php:286
+msgid "Como podemos ajudar?"
+msgstr "¿Cómo podemos ayudarte?"
+
+#: includes/class-frontend.php:287
+msgid "Escolha um assistente para iniciar a conversa."
+msgstr "Elige un asistente para iniciar la conversación."
+
+#: includes/class-frontend.php:288
+msgid "Escreva a sua mensagem..."
+msgstr "Escribe tu mensaje..."
+
+#: includes/class-frontend.php:289
+msgid "O atendente encerrou. A IA esta de volta."
+msgstr "El agente ha salido. La IA vuelve a atenderte."
+
+#: includes/class-frontend.php:290
+msgid "Erro ao processar a mensagem. Tente novamente."
+msgstr "Error al procesar el mensaje. Inténtalo de nuevo."
+
+#: includes/class-frontend.php:291
+msgid "Erro de conexao. Verifique a sua internet e tente novamente."
+msgstr "Error de conexión. Comprueba tu internet e inténtalo de nuevo."
+
+#: includes/class-frontend.php:292
+msgid "Consentimento de cookies"
+msgstr "Consentimiento de cookies"
+
+#: includes/class-frontend.php:294
+msgid "Fechar"
+msgstr "Cerrar"
+
+#: includes/class-frontend.php:295
+msgid "Abrir chat"
+msgstr "Abrir chat"
+
+#: includes/class-frontend.php:296
+msgid "Fechar chat"
+msgstr "Cerrar chat"
+
+#: includes/class-frontend.php:297
+msgid "Nova conversa"
+msgstr "Nueva conversación"
+
+#: includes/class-frontend.php:298
+msgid "Trocar agente"
+msgstr "Cambiar agente"
+
+#: includes/class-frontend.php:299
+msgid "Enviar"
+msgstr "Enviar"
+
+#: includes/class-frontend.php:300
+msgid "Atendente"
+msgstr "Agente"
+
+#: includes/class-frontend.php:301
+msgid "Cookies utilizados pelo chat"
+msgstr "Cookies utilizadas por el chat"
+
+#: includes/class-frontend.php:302
+msgid ""
+"Lista completa dos itens que o chat guarda no seu navegador e para que "
+"servem."
+msgstr ""
+"Lista completa de los elementos que el chat guarda en tu navegador y para "
+"qué sirven."
+
+#: includes/class-live-chat.php:106
 msgid "session_id obrigatorio."
 msgstr "session_id obligatorio."
 

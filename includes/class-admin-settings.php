@@ -240,12 +240,12 @@ class GrowthAI_Admin_Settings {
                 register_setting($this->option_group, 'growthai_welcome_title', [
                     'type' => 'string',
                     'sanitize_callback' => 'sanitize_text_field',
-                    'default' => 'Como posso ajuda-lo hoje?',
+                    'default' => __('Como posso ajuda-lo hoje?', 'global-ai-chat'),
                 ]);
                 register_setting($this->option_group, 'growthai_welcome_message', [
                     'type' => 'string',
                     'sanitize_callback' => 'sanitize_textarea_field',
-                    'default' => 'Envie uma mensagem e farei o meu melhor para o ajudar!',
+                    'default' => __('Envie uma mensagem e farei o meu melhor para o ajudar!', 'global-ai-chat'),
                 ]);
                 register_setting($this->option_group, 'growthai_icon_type', [
                     'type' => 'string',
@@ -265,7 +265,7 @@ class GrowthAI_Admin_Settings {
                 register_setting($this->option_group, 'growthai_chat_title', [
                     'type' => 'string',
                     'sanitize_callback' => 'sanitize_text_field',
-                    'default' => 'Assistente IA',
+                    'default' => __('Assistente IA', 'global-ai-chat'),
                 ]);
                 // Colors, button position and the advanced widget knobs ship in
                 // the Pro addon — Free uses the brand defaults via CSS variables.

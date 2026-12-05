@@ -2,6 +2,9 @@
     'use strict';
 
     var config = window.growthaiChat || {};
+    // Built-in strings arrive translated from PHP (config.i18n); English fallback.
+    function T(k, d) { return (config.i18n && config.i18n[k]) || d; }
+    function TH(k, d) { return String(T(k, d)).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
     var STORAGE_KEY = 'growthai_chat';
     var SESSION_KEY = 'growthai_chat_session';
     var CONSENT_KEY = 'growthai_cookie_consent';
@@ -141,9 +144,9 @@
             // is visibly distinct. A per-agent `chatTitle` overrides the name
             // when the admin wants a custom header label; everything else
             // falls back to the global title or a generic default.
-            title: agent.chatTitle || agent.name || config.title || 'Assistente IA',
-            welcomeTitle: agent.welcomeTitle || config.welcomeTitle || 'Como posso ajuda-lo hoje?',
-            welcomeMessage: agent.welcomeMessage || config.welcomeMessage || 'Envie uma mensagem e farei o meu melhor para o ajudar!',
+            title: agent.chatTitle || agent.name || config.title || T('assistant', 'AI Assistant'),
+            welcomeTitle: agent.welcomeTitle || config.welcomeTitle || T('welcomeTitle', 'How can I help you today?'),
+            welcomeMessage: agent.welcomeMessage || config.welcomeMessage || T('welcomeMessage', 'Send a message and I will do my best to help you!'),
             icon: agent.icon || config.icon || '',
             buttonColor: agent.buttonColor || config.buttonColor || '#4f46e5',
         };
@@ -164,9 +167,9 @@
         var chatColor = (config.chatColor && config.chatColor.length > 0) ? config.chatColor : '#4f46e5';
         var buttonColor = (config.buttonColor && config.buttonColor.length > 0) ? config.buttonColor : '#4f46e5';
         var iconHTML = (config.icon && config.icon.length > 0) ? config.icon : sendIcon;
-        var title = (config.title && config.title.length > 0) ? config.title : 'Assistente IA';
-        var welcomeTitle = config.welcomeTitle || 'Como posso ajuda-lo hoje?';
-        var welcomeMessage = config.welcomeMessage || 'Envie uma mensagem e farei o meu melhor para o ajudar!';
+        var title = (config.title && config.title.length > 0) ? config.title : TH('assistant', 'AI Assistant');
+        var welcomeTitle = config.welcomeTitle || T('welcomeTitle', 'How can I help you today?');
+        var welcomeMessage = config.welcomeMessage || T('welcomeMessage', 'Send a message and I will do my best to help you!');
         var complianceText = config.complianceText || '';
 
         // Build agent selector HTML (for multi-agent)
@@ -174,8 +177,8 @@
         if (config.multiAgent && config.agents && config.agents.length > 1) {
             selectorHTML = '<div id="growthai-agent-selector" style="display:none;">' +
                 '<div style="padding:20px 16px 12px;text-align:center;">' +
-                    '<h3 style="margin:0 0 4px;font-size:16px;color:#fff;">Como podemos ajudar?</h3>' +
-                    '<p style="margin:0;font-size:13px;color:rgba(255,255,255,0.6);">Escolha um assistente para iniciar a conversa.</p>' +
+                    '<h3 style="margin:0 0 4px;font-size:16px;color:#fff;">' + TH('pickTitle', 'How can we help?') + '</h3>' +
+                    '<p style="margin:0;font-size:13px;color:rgba(255,255,255,0.6);">' + TH('pickSubtitle', 'Choose an assistant to start the conversation.') + '</p>' +
                 '</div>' +
                 '<div style="padding:8px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1;">';
 
@@ -197,12 +200,12 @@
         }
 
         var switchAgentBtn = config.multiAgent
-            ? '<button id="growthai-chat-switch-agent" aria-label="Trocar agente" title="Trocar agente" style="display:none;">' +
+            ? '<button id="growthai-chat-switch-agent" aria-label="' + TH('switchAgent', 'Switch agent') + '" title="' + TH('switchAgent', 'Switch agent') + '" style="display:none;">' +
                 '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>' +
               '</button>'
             : '';
 
-        var html = '<div id="growthai-chat-button" aria-label="Abrir chat" style="background-color:' + buttonColor + '">' + iconHTML + '</div>' +
+        var html = '<div id="growthai-chat-button" aria-label="' + TH('openChat', 'Open chat') + '" style="background-color:' + buttonColor + '">' + iconHTML + '</div>' +
             '<div id="growthai-chat-overlay" style="display:none;">' +
                 '<div id="growthai-chat-window">' +
                     '<div id="growthai-chat-header" style="background-color:' + hexToRgba(chatColor, 0.3) + '">' +
@@ -212,18 +215,18 @@
                             '<span id="growthai-chat-header-title">' + title + '</span>' +
                         '</div>' +
                         '<div id="growthai-chat-header-right">' +
-                            '<button id="growthai-chat-reset" aria-label="Nova conversa" title="Nova conversa">' +
+                            '<button id="growthai-chat-reset" aria-label="' + TH('newChat', 'New conversation') + '" title="' + TH('newChat', 'New conversation') + '">' +
                                 '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>' +
                             '</button>' +
-                            '<button id="growthai-chat-close" aria-label="Fechar chat">&times;</button>' +
+                            '<button id="growthai-chat-close" aria-label="' + TH('closeChat', 'Close chat') + '">&times;</button>' +
                         '</div>' +
                     '</div>' +
                     selectorHTML +
                     '<div id="growthai-chat-messages"></div>' +
                     '<form id="growthai-chat-form">' +
                         '<div id="growthai-chat-input-wrap">' +
-                            '<input type="text" id="growthai-chat-input" name="growthai-chat-message" placeholder="Escreva a sua mensagem..." autocomplete="off" autocorrect="on" spellcheck="true" />' +
-                            '<button type="submit" id="growthai-chat-send" disabled aria-label="Enviar" style="background-color:' + chatColor + ';color:#fff;">' + sendIcon + '</button>' +
+                            '<input type="text" id="growthai-chat-input" name="growthai-chat-message" placeholder="' + TH('placeholder', 'Type your message...') + '" autocomplete="off" autocorrect="on" spellcheck="true" />' +
+                            '<button type="submit" id="growthai-chat-send" disabled aria-label="' + TH('send', 'Send') + '" style="background-color:' + chatColor + ';color:#fff;">' + sendIcon + '</button>' +
                         '</div>' +
                     '</form>' +
                     (complianceText ? '<div id="growthai-chat-compliance">' + complianceText + '</div>' : '') +
@@ -246,7 +249,7 @@
                             '<span id="growthai-chat-header-title">' + title + '</span>' +
                         '</div>' +
                         '<div id="growthai-chat-header-right">' +
-                            '<button id="growthai-chat-reset" aria-label="Nova conversa" title="Nova conversa">' +
+                            '<button id="growthai-chat-reset" aria-label="' + TH('newChat', 'New conversation') + '" title="' + TH('newChat', 'New conversation') + '">' +
                                 '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>' +
                             '</button>' +
                         '</div>' +
@@ -254,8 +257,8 @@
                     '<div id="growthai-chat-messages"></div>' +
                     '<form id="growthai-chat-form">' +
                         '<div id="growthai-chat-input-wrap">' +
-                            '<input type="text" id="growthai-chat-input" name="growthai-chat-message" placeholder="Escreva a sua mensagem..." autocomplete="off" autocorrect="on" spellcheck="true" />' +
-                            '<button type="submit" id="growthai-chat-send" disabled aria-label="Enviar" style="background-color:' + chatColor + ';color:#fff;">' + sendIcon + '</button>' +
+                            '<input type="text" id="growthai-chat-input" name="growthai-chat-message" placeholder="' + TH('placeholder', 'Type your message...') + '" autocomplete="off" autocorrect="on" spellcheck="true" />' +
+                            '<button type="submit" id="growthai-chat-send" disabled aria-label="' + TH('send', 'Send') + '" style="background-color:' + chatColor + ';color:#fff;">' + sendIcon + '</button>' +
                         '</div>' +
                     '</form>' +
                     (complianceText ? '<div id="growthai-chat-compliance">' + complianceText + '</div>' : '') +
@@ -358,7 +361,7 @@
         banner.id = BANNER_ID;
         banner.setAttribute('role', 'dialog');
         banner.setAttribute('aria-live', 'polite');
-        banner.setAttribute('aria-label', 'Consentimento de cookies');
+        banner.setAttribute('aria-label', T('cookieConsent', 'Cookie consent'));
         var transform = '';
         if (vert === 'center' && horiz === 'center') transform = 'transform:translate(-50%,-50%);';
         else if (vert === 'center') transform = 'transform:translateY(-50%);';
@@ -388,7 +391,7 @@
 
         var detailsBtn = document.createElement('button');
         detailsBtn.type = 'button';
-        detailsBtn.textContent = cc.detailsLabel || 'Ver cookies';
+        detailsBtn.textContent = cc.detailsLabel || T('seeCookies', 'See cookies');
         detailsBtn.style.cssText = btnStyle + 'background:transparent;color:' + color + ';border:1px solid ' + color + ';opacity:0.85;';
         detailsBtn.addEventListener('click', showCookieModal);
         banner.appendChild(detailsBtn);
@@ -439,7 +442,7 @@
         var closeBtn = document.createElement('button');
         closeBtn.type = 'button';
         closeBtn.textContent = '×';
-        closeBtn.setAttribute('aria-label', 'Fechar');
+        closeBtn.setAttribute('aria-label', T('close', 'Close'));
         closeBtn.style.cssText =
             'float:right;background:transparent;border:0;font-size:28px;line-height:1;cursor:pointer;color:#64748b;';
         closeBtn.addEventListener('click', function () {
@@ -448,12 +451,12 @@
         modal.appendChild(closeBtn);
 
         var title = document.createElement('h3');
-        title.textContent = 'Cookies utilizados pelo chat';
+        title.textContent = T('cookiesTitle', 'Cookies used by the chat');
         title.style.cssText = 'margin:0 0 6px;font-size:18px;';
         modal.appendChild(title);
 
         var sub = document.createElement('p');
-        sub.textContent = 'Lista completa dos itens que o chat guarda no seu navegador e para que servem.';
+        sub.textContent = T('cookiesSub', 'Full list of the items the chat stores in your browser and what they are for.');
         sub.style.cssText = 'margin:0 0 16px;color:#64748b;font-size:13px;';
         modal.appendChild(sub);
 
@@ -468,7 +471,7 @@
             nameEl.style.cssText = 'font-size:12px;color:#0f172a;background:#e2e8f0;padding:2px 6px;border-radius:4px;';
             head.appendChild(nameEl);
             var purposeEl = document.createElement('span');
-            purposeEl.textContent = c.purpose === 'strictly_necessary' ? 'Essencial' : 'Funcional';
+            purposeEl.textContent = c.purpose === 'strictly_necessary' ? T('essential', 'Essential') : T('functional', 'Functional');
             purposeEl.style.cssText = 'font-size:11px;color:#475569;';
             head.appendChild(purposeEl);
             row.appendChild(head);
@@ -623,8 +626,8 @@
                     if (!d.handoff && inHandoff) {
                         inHandoff = false;
                         if (messagesContainer) {
-                            appendMessageDOM('O atendente encerrou. A IA esta de volta.', false);
-                            messages.push({ text: 'O atendente encerrou. A IA esta de volta.', isUser: false });
+                            appendMessageDOM(T('attendantLeft', 'The attendant has left. The AI is back.'), false);
+                            messages.push({ text: T('attendantLeft', 'The attendant has left. The AI is back.'), isUser: false });
                             saveSession();
                         }
                     }
@@ -691,7 +694,7 @@
                     if (!txt) return;
                     var bubble = document.createElement('div');
                     bubble.id = 'growthai-proactive-bubble';
-                    bubble.innerHTML = '<span>' + escapeText(txt) + '</span><button type="button" aria-label="Fechar">&times;</button>';
+                    bubble.innerHTML = '<span>' + escapeText(txt) + '</span><button type="button" aria-label="' + TH('close', 'Close') + '">&times;</button>';
                     btn.parentNode.appendChild(bubble);
                     // Position near the button
                     var hPos = config.iconHorizontal || 'right';
@@ -959,7 +962,7 @@
 
         // The welcome TITLE drives the attention bubble on the launcher icon;
         // the chat opens with the welcome MESSAGE as the first message.
-        var wMessage = config._activeWelcomeMessage || config.welcomeMessage || 'Envie uma mensagem e farei o meu melhor para o ajudar!';
+        var wMessage = config._activeWelcomeMessage || config.welcomeMessage || T('welcomeMessage', 'Send a message and I will do my best to help you!');
 
         showTyping();
         setTimeout(function () {
@@ -1023,7 +1026,7 @@
                 if (config.agents[i].id === currentAgentId) return config.agents[i].name;
             }
         }
-        return config.title || 'Assistente IA';
+        return config.title || T('assistant', 'AI Assistant');
     }
 
     function appendMessageDOM(text, isUser, animate) {
@@ -1193,7 +1196,7 @@
                 hideTyping();
 
                 if (!result.ok) {
-                    var errorMsg = result.data.message || 'Erro ao processar a mensagem. Tente novamente.';
+                    var errorMsg = result.data.message || T('processError', 'Error processing the message. Please try again.');
                     messages.push({ text: errorMsg, isUser: false });
                     appendMessageDOM(errorMsg, false);
                     saveSession();
@@ -1230,7 +1233,7 @@
             })
             .catch(function () {
                 hideTyping();
-                var errorMsg = 'Erro de conexao. Verifique a sua internet e tente novamente.';
+                var errorMsg = T('networkError', 'Connection error. Check your internet and try again.');
                 messages.push({ text: errorMsg, isUser: false });
                 appendMessageDOM(errorMsg, false);
                 saveSession();
@@ -1272,8 +1275,8 @@
         var bubble = document.createElement('div');
         bubble.className = 'growthai-msg-bubble growthai-msg-bubble-admin';
         // Per-message attendant name → label (history of who said what).
-        // Empty falls back to "Atendente" via the CSS default below.
-        bubble.setAttribute('data-attendant', (name && String(name).trim()) ? String(name) : 'Atendente');
+        // Empty falls back to the translated "Attendant" label.
+        bubble.setAttribute('data-attendant', (name && String(name).trim()) ? String(name) : T('attendant', 'Attendant'));
         bubble.innerHTML = sanitizeHTML(text);
         msgDiv.appendChild(bubble);
         messagesContainer.appendChild(msgDiv);
@@ -1295,6 +1298,7 @@
         url += (url.indexOf('?') !== -1 ? '&' : '?');
         url += 'session_id=' + encodeURIComponent(sessionId);
         url += '&last_index=' + handoffLastIndex;
+        url += '&_=' + Date.now(); // bypass page caches
 
         var xhr = new XMLHttpRequest();
         xhr.open('GET', url, true);
@@ -1322,8 +1326,8 @@
             // Handoff ended
             if (!data.handoff && inHandoff) {
                 inHandoff = false;
-                appendMessageDOM('O atendente encerrou. A IA esta de volta.', false);
-                messages.push({ text: 'O atendente encerrou. A IA esta de volta.', isUser: false });
+                appendMessageDOM(T('attendantLeft', 'The attendant has left. The AI is back.'), false);
+                messages.push({ text: T('attendantLeft', 'The attendant has left. The AI is back.'), isUser: false });
                 saveSession();
             }
             if (data.handoff) inHandoff = true;

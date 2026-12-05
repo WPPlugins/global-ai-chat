@@ -296,8 +296,9 @@ class GrowthAI_Conversations {
         $country_code = strtoupper(trim($country_code));
         if (strlen($country_code) !== 2) return '';
         $offset = 0x1F1E6 - ord('A');
-        $first = mb_chr(ord($country_code[0]) + $offset, 'UTF-8');
-        $second = mb_chr(ord($country_code[1]) + $offset, 'UTF-8');
+        // Numeric entities instead of mb_chr(): no mbstring dependency.
+        $first  = html_entity_decode('&#' . (ord($country_code[0]) + $offset) . ';', ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $second = html_entity_decode('&#' . (ord($country_code[1]) + $offset) . ';', ENT_QUOTES | ENT_HTML5, 'UTF-8');
         return $first . $second;
     }
 

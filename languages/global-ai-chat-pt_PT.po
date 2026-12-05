@@ -3,7 +3,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Global AI Chat 3.6.7\n"
-"Report-Msgid-Bugs-To: https://globalai.software/\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/global-ai-chat\n"
+"POT-Creation-Date: 2026-12-05T19:43:44+00:00\n"
 "Language: pt_PT\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -12,10 +13,13 @@ msgstr ""
 "X-Generator: Claude Code\n"
 
 #. Plugin Name of the plugin
+#: global-ai-chat.php includes/class-admin-settings.php:94
+#: includes/class-admin-settings.php:105 includes/elementor/widget-chat.php:20
 msgid "Global AI Chat"
 msgstr "Global AI Chat"
 
 #. Description of the plugin
+#: global-ai-chat.php
 msgid ""
 "Chat com IA para o seu site WordPress. Configure o agente, modelo, aparência "
 "e base de conhecimento."
@@ -24,100 +28,133 @@ msgstr ""
 "e base de conhecimento."
 
 #. Author of the plugin
+#: global-ai-chat.php
 msgid "Global AI"
 msgstr "Global AI"
 
 #. Author URI of the plugin
+#: global-ai-chat.php
 msgid "https://globalai.software/"
 msgstr "https://globalai.software/"
 
+#: includes/beaver/includes/frontend.php:24 includes/divi/module-chat.php:82
 msgid "Chat ainda nao configurado (chave OpenAI necessaria)."
 msgstr "Chat ainda não configurado (chave OpenAI necessária)."
 
+#: includes/beaver/module-chat.php:18 includes/class-wpbakery-element.php:29
 msgid "Chat com IA no seu site."
 msgstr "Chat com IA no seu site."
 
+#: includes/beaver/module-chat.php:20
 msgid "Conteudo"
 msgstr "Conteúdo"
 
+#: includes/class-admin-agents.php:103 includes/class-admin-agents.php:104
+#: includes/elementor/widget-chat.php:167
 msgid "Agente"
 msgstr "Agente"
 
+#: includes/class-admin-agents.php:113 includes/class-admin-agents.php:114
 msgid "Editar Agente"
 msgstr "Editar Agente"
 
+#: includes/class-admin-agents.php:230
 msgid "Agente nao encontrado."
 msgstr "Agente não encontrado."
 
+#: includes/class-admin-agents.php:241 includes/class-beaver-module.php:31
 msgid "Configuracao"
 msgstr "Configuração"
 
+#: includes/class-admin-agents.php:242
 msgid "Prompt"
 msgstr "Prompt"
 
+#: includes/class-admin-agents.php:243
 msgid "Base de Conhecimento"
 msgstr "Base de Conhecimento"
 
+#: includes/class-admin-agents.php:244
 msgid "Leads & Notificacoes"
 msgstr "Leads & Notificações"
 
+#: includes/class-admin-agents.php:255
 msgid "SDR (Qualificacao de Leads)"
 msgstr "SDR (Qualificação de Leads)"
 
+#: includes/class-admin-agents.php:256
 msgid "Suporte ao Cliente"
 msgstr "Suporte ao Cliente"
 
+#: includes/class-admin-agents.php:257
 msgid "FAQ (Perguntas Frequentes)"
 msgstr "FAQ (Perguntas Frequentes)"
 
+#: includes/class-admin-agents.php:258
 msgid "Personalizado (define-se a funcao)"
 msgstr "Personalizado (define-se a função)"
 
+#: includes/class-admin-agents.php:328
 msgid "Voltar"
 msgstr "Voltar"
 
+#: includes/class-admin-agents.php:330
 msgid "Criar Agente"
 msgstr "Criar Agente"
 
+#: includes/class-admin-agents.php:330
 msgid "Guardar"
 msgstr "Guardar"
 
+#: includes/class-admin-agents.php:358
 msgid "Chat Ativo"
 msgstr "Chat Ativo"
 
+#: includes/class-admin-agents.php:359
 msgid "Ativa ou desativa este agente no site."
 msgstr "Ativa ou desativa este agente no site."
 
+#: includes/class-admin-agents.php:370
 msgid "Nome do Agente *"
 msgstr "Nome do Agente *"
 
+#: includes/class-admin-agents.php:371
 msgid "Ex: SDR Vendas, FAQ Produtos"
 msgstr "Ex: SDR Vendas, FAQ Produtos"
 
+#: includes/class-admin-agents.php:376
 msgid "Tipo de Agente"
 msgstr "Tipo de Agente"
 
+#: includes/class-admin-agents.php:385
 msgid "Modelo OpenAI"
 msgstr "Modelo OpenAI"
 
+#: includes/class-admin-agents.php:409
 msgid "Exibicao"
 msgstr "Exibição"
 
+#: includes/class-admin-agents.php:411
 msgid "Widget"
 msgstr "Widget"
 
+#: includes/class-admin-agents.php:419 includes/class-admin-agents.php:587
 msgid "Estado"
 msgstr "Estado"
 
+#: includes/class-admin-agents.php:421 includes/class-admin-agents.php:604
 msgid "Ativo"
 msgstr "Ativo"
 
+#: includes/class-admin-agents.php:422
 msgid "Rascunho"
 msgstr "Rascunho"
 
+#: includes/class-admin-agents.php:453
 msgid "Como e composto o prompt enviado a IA?"
 msgstr "Como é composto o prompt enviado à IA?"
 
+#: includes/class-admin-agents.php:456
 msgid ""
 "O prompt final que a IA recebe e montado automaticamente juntando varios "
 "blocos pela seguinte ordem:"
@@ -125,9 +162,11 @@ msgstr ""
 "O prompt final que a IA recebe é montado automaticamente juntando vários "
 "blocos pela seguinte ordem:"
 
+#: includes/class-admin-agents.php:458
 msgid "Base do agente"
 msgstr "Base do agente"
 
+#: includes/class-admin-agents.php:458
 msgid ""
 "comportamento geral conforme o Tipo de Agente escolhido na tab Configuracao "
 "(SDR, Suporte ou FAQ). Aplicado automaticamente."
@@ -135,9 +174,11 @@ msgstr ""
 "comportamento geral conforme o Tipo de Agente escolhido na tab Configuração "
 "(SDR, Suporte ou FAQ). Aplicado automaticamente."
 
+#: includes/class-admin-agents.php:459
 msgid "Estilo e integridade"
 msgstr "Estilo e integridade"
 
+#: includes/class-admin-agents.php:459
 msgid ""
 "regras automaticas para respostas curtas e humanas, anti-alucinacao (nunca "
 "inventar dados) e uso correto da base de conhecimento. Aplicado sempre."
@@ -145,9 +186,11 @@ msgstr ""
 "regras automáticas para respostas curtas e humanas, anti-alucinação (nunca "
 "inventar dados) e uso correto da base de conhecimento. Aplicado sempre."
 
+#: includes/class-admin-agents.php:460 includes/class-admin-agents.php:474
 msgid "Prompt Personalizado"
 msgstr "Prompt Personalizado"
 
+#: includes/class-admin-agents.php:460
 msgid ""
 "o texto que escrever no campo abaixo. Use para dar personalidade, contexto "
 "do negocio, instrucoes especificas, tom de voz, idioma, etc."
@@ -155,9 +198,11 @@ msgstr ""
 "o texto que escrever no campo abaixo. Use para dar personalidade, contexto "
 "do negócio, instruções específicas, tom de voz, idioma, etc."
 
+#: includes/class-admin-agents.php:461
 msgid "Recolha de informacoes"
 msgstr "Recolha de informações"
 
+#: includes/class-admin-agents.php:461
 msgid ""
 "lista dos campos configurados na tab Leads & Notificacoes. A IA pede estes "
 "dados conversacionalmente."
@@ -165,15 +210,19 @@ msgstr ""
 "lista dos campos configurados na tab Leads & Notificações. A IA pede estes "
 "dados conversacionalmente."
 
+#: includes/class-admin-agents.php:462
 msgid "Pedido de contacto humano"
 msgstr "Pedido de contacto humano"
 
+#: includes/class-admin-agents.php:462
 msgid "como detetar e responder quando o visitante pede uma pessoa real."
 msgstr "como detetar e responder quando o visitante pede uma pessoa real."
 
+#: includes/class-admin-agents.php:463
 msgid "Notificacoes por email"
 msgstr "Notificações por email"
 
+#: includes/class-admin-agents.php:463
 msgid ""
 "criterios configurados em Leads (\"Enviar Email Quando...\"). A IA deteta e "
 "dispara automaticamente."
@@ -181,9 +230,11 @@ msgstr ""
 "critérios configurados em Leads (\"Enviar Email Quando...\"). A IA deteta e "
 "dispara automaticamente."
 
+#: includes/class-admin-agents.php:467
 msgid "Dica:"
 msgstr "Dica:"
 
+#: includes/class-admin-agents.php:468
 msgid ""
 "Use o Prompt Personalizado para dar personalidade (ex: \"Fala como um "
 "barista simpatico\"), contexto do negocio (servicos, horarios, morada) e "
@@ -195,9 +246,11 @@ msgstr ""
 "regras específicas. Não precisa repetir instruções de recolha de dados ou "
 "notificações — isso é adicionado automaticamente a partir das outras tabs."
 
+#: includes/class-admin-agents.php:477
 msgid "Recomendacao"
 msgstr "Recomendação"
 
+#: includes/class-admin-agents.php:478
 msgid ""
 "prompts mais curtos produzem respostas mais fiaveis e seguem melhor as "
 "regras. Evite repetir instrucoes de recolha de dados, agendamento ou "
@@ -207,15 +260,20 @@ msgstr ""
 "regras. Evite repetir instruções de recolha de dados, agendamento ou "
 "notificações — isso é adicionado automaticamente."
 
+#: includes/class-admin-agents.php:481
 msgid "Tamanho ideal por idioma do prompt"
 msgstr "Tamanho ideal por idioma do prompt"
 
+#: includes/class-admin-agents.php:482 includes/class-admin-agents.php:494
+#: includes/class-admin-agents.php:496
 msgid "caracteres"
 msgstr "caracteres"
 
+#: includes/class-admin-agents.php:488
 msgid "Instrucoes adicionais para o agente..."
 msgstr "Instruções adicionais para o agente..."
 
+#: includes/class-admin-agents.php:525
 msgid ""
 "Configura a tua chave OpenAI em Geral para activar o upload de documentos de "
 "treino."
@@ -223,19 +281,23 @@ msgstr ""
 "Configura a tua chave OpenAI em Geral para ativar o upload de documentos de "
 "treino."
 
+#: includes/class-admin-agents.php:541
 msgid "Documentos de Treino"
 msgstr "Documentos de Treino"
 
 #. translators: %d: number of uploaded documents
+#: includes/class-admin-agents.php:546
 #, php-format
 msgid "%d carregados"
 msgstr "%d carregados"
 
 #. translators: 1: number of uploaded documents, 2: max documents allowed
+#: includes/class-admin-agents.php:551
 #, php-format
 msgid "%1$d de %2$d"
 msgstr "%1$d de %2$d"
 
+#: includes/class-admin-agents.php:558
 msgid ""
 "Faca upload de documentos para treinar o agente de IA com informacoes "
 "personalizadas."
@@ -244,44 +306,55 @@ msgstr ""
 "personalizadas."
 
 #. translators: %d: max documents allowed
+#: includes/class-admin-agents.php:562
 #, php-format
 msgid "Carrega ate %d documento(s) de treino para este agente."
 msgstr "Carrega até %d documento(s) de treino para este agente."
 
 #. translators: 1: number of excess documents, 2: max documents allowed
+#: includes/class-admin-agents.php:574
 #, php-format
 msgid "%1$d documento(s) acima do limite (max %2$d)."
 msgstr "%1$d documento(s) acima do limite (máx %2$d)."
 
+#: includes/class-admin-agents.php:586
 msgid "Documento"
 msgstr "Documento"
 
+#: includes/class-admin-agents.php:588
 msgid "Tamanho"
 msgstr "Tamanho"
 
+#: includes/class-admin-agents.php:602
 msgid "Desconsiderado"
 msgstr "Desconsiderado"
 
+#: includes/class-admin-agents.php:609 includes/class-conversations.php:1282
 msgid "Eliminar"
 msgstr "Eliminar"
 
 #. translators: %d: max documents allowed
 #. translators: %d: max documents
+#: includes/class-admin-agents.php:625 includes/class-admin-settings.php:1249
 #, php-format
 msgid ""
 "Limite de %d documento(s) atingido. Remove o existente para carregar outro."
 msgstr ""
 "Limite de %d documento(s) atingido. Remove o existente para carregar outro."
 
+#: includes/class-admin-agents.php:632
 msgid "Arraste o ficheiro aqui ou clique para selecionar"
 msgstr "Arraste o ficheiro aqui ou clique para selecionar"
 
+#: includes/class-admin-agents.php:633
 msgid "PDF, DOCX, TXT (max 20MB)"
 msgstr "PDF, DOCX, TXT (máx 20MB)"
 
+#: includes/class-admin-agents.php:681
 msgid "Recolha de Leads"
 msgstr "Recolha de Leads"
 
+#: includes/class-admin-agents.php:682
 msgid ""
 "O agente recolhe informacoes do visitante durante a conversa de forma "
 "natural."
@@ -289,9 +362,11 @@ msgstr ""
 "O agente recolhe informações do visitante durante a conversa de forma "
 "natural."
 
+#: includes/class-admin-agents.php:694
 msgid "Informacoes a Recolher para Classificar como Lead"
 msgstr "Informações a Recolher para Classificar como Lead"
 
+#: includes/class-admin-agents.php:695
 msgid ""
 "O agente recolhe estes dados de forma conversacional. Quando todos forem "
 "obtidos o visitante e classificado como lead e os eventos associados sao "
@@ -301,25 +376,37 @@ msgstr ""
 "obtidos o visitante é classificado como lead e os eventos associados são "
 "disparados."
 
+#: includes/class-admin-agents.php:740 includes/class-admin-settings.php:404
+#: includes/class-admin-settings.php:726
 msgid "Remover"
 msgstr "Remover"
 
+#: includes/class-admin-agents.php:754 includes/class-admin-agents.php:947
+#: includes/class-admin-settings.php:1191
+#: includes/class-admin-settings.php:1267
+#: includes/class-admin-settings.php:1293 includes/class-conversations.php:1346
+#: includes/class-conversations.php:1418
 msgid "Sem permissoes."
 msgstr "Sem permissões."
 
+#: includes/class-admin-agents.php:771
 msgid "O nome do agente e obrigatorio."
 msgstr "O nome do agente é obrigatório."
 
+#: includes/class-admin-agents.php:870
 msgid "Nenhum campo para guardar."
 msgstr "Nenhum campo para guardar."
 
+#: includes/class-admin-agents.php:877
 msgid "Agente atualizado."
 msgstr "Agente atualizado."
 
+#: includes/class-admin-settings.php:62
 msgid "Global AI Chat — Conteudo Desatualizado"
 msgstr "Global AI Chat — Conteúdo Desatualizado"
 
 #. translators: %1$d: number of outdated content items
+#: includes/class-admin-settings.php:68
 #, php-format
 msgid ""
 "Existem %1$d conteudo(s) com alteracoes nao sincronizadas. O agente de IA "
@@ -328,79 +415,121 @@ msgstr ""
 "Existem %1$d conteúdo(s) com alterações não sincronizadas. O agente de IA "
 "pode estar a fornecer informações incorretas aos visitantes."
 
+#: includes/class-admin-settings.php:71
 msgid "Sincronize agora"
 msgstr "Sincronize agora"
 
+#: includes/class-admin-settings.php:117 includes/class-admin-settings.php:118
 msgid "Configuracoes"
 msgstr "Configurações"
 
+#: includes/class-admin-settings.php:243 includes/class-admin-settings.php:826
+#: includes/class-frontend.php:211 includes/class-frontend.php:238
+#: includes/class-frontend.php:284
+msgid "Como posso ajuda-lo hoje?"
+msgstr "Como posso ajudá-lo hoje?"
+
+#: includes/class-admin-settings.php:248 includes/class-admin-settings.php:827
+#: includes/class-frontend.php:212 includes/class-frontend.php:239
+#: includes/class-frontend.php:285
+msgid "Envie uma mensagem e farei o meu melhor para o ajudar!"
+msgstr "Envie uma mensagem e farei o meu melhor para o ajudar!"
+
+#: includes/class-admin-settings.php:268 includes/class-admin-settings.php:825
+#: includes/class-frontend.php:206 includes/class-frontend.php:233
+#: includes/class-frontend.php:283
+msgid "Assistente IA"
+msgstr "Assistente IA"
+
+#: includes/class-admin-settings.php:408
 msgid "Campo padrao"
 msgstr "Campo padrão"
 
+#: includes/class-admin-settings.php:472
 msgid "Chave OpenAI invalida — formato nao reconhecido."
 msgstr "Chave OpenAI inválida — formato não reconhecido."
 
 #. translators: %s: error message from the save handler
+#: includes/class-admin-settings.php:489
 #, php-format
 msgid "Erro ao guardar a chave OpenAI: %s"
 msgstr "Erro ao guardar a chave OpenAI: %s"
 
+#: includes/class-admin-settings.php:490
 msgid "erro desconhecido."
 msgstr "erro desconhecido."
 
 #. translators: %s: last 4 chars of the saved key
+#: includes/class-admin-settings.php:505
 #, php-format
 msgid "Chave OpenAI guardada com sucesso (termina em %s)."
 msgstr "Chave OpenAI guardada com sucesso (termina em %s)."
 
+#: includes/class-admin-settings.php:508
 msgid "Chave OpenAI guardada com sucesso."
 msgstr "Chave OpenAI guardada com sucesso."
 
+#: includes/class-admin-settings.php:521
 msgid "Geral"
 msgstr "Geral"
 
+#: includes/class-admin-settings.php:522
 msgid "Aparência Global"
 msgstr "Aparência Global"
 
+#: includes/class-admin-settings.php:523
 msgid "Conformidade"
 msgstr "Conformidade"
 
+#: includes/class-admin-settings.php:524
 msgid "Cookies"
 msgstr "Cookies"
 
+#: includes/class-admin-settings.php:611
 msgid "Guardar Alteracoes"
 msgstr "Guardar Alterações"
 
+#: includes/class-admin-settings.php:643
 msgid "Multi-agente avancado"
 msgstr "Multi-agente avançado"
 
+#: includes/class-admin-settings.php:644
 msgid "App movel iOS + Android"
 msgstr "App móvel iOS + Android"
 
+#: includes/class-admin-settings.php:645
 msgid "Atendimento humano em tempo real"
 msgstr "Atendimento humano em tempo real"
 
+#: includes/class-admin-settings.php:646
 msgid "Agendamento Google Calendar"
 msgstr "Agendamento Google Calendar"
 
+#: includes/class-admin-settings.php:647
 msgid "Webhooks para CRM / Zapier / n8n"
 msgstr "Webhooks para CRM / Zapier / n8n"
 
+#: includes/class-admin-settings.php:648
 msgid "Sync automatico de paginas e artigos"
 msgstr "Sync automático de páginas e artigos"
 
+#: includes/class-admin-settings.php:649
 msgid "Gerador de prompts com IA"
 msgstr "Gerador de prompts com IA"
 
+#: includes/class-admin-settings.php:650
 msgid "Analytics e relatorios"
 msgstr "Analytics e relatórios"
 
+#: includes/class-admin-settings.php:656
 msgid "Disponivel separadamente"
 msgstr "Disponível separadamente"
 
+#: includes/class-admin-settings.php:657
 msgid "Global AI Chat Pro"
 msgstr "Global AI Chat Pro"
 
+#: includes/class-admin-settings.php:658
 msgid ""
 "Tudo o que precisas para escalar o teu chat — funcionalidades extra "
 "distribuidas como addon separado, instalado em paralelo a este plugin."
@@ -408,15 +537,19 @@ msgstr ""
 "Tudo o que precisas para escalar o teu chat — funcionalidades extra "
 "distribuídas como addon separado, instalado em paralelo a este plugin."
 
+#: includes/class-admin-settings.php:661
 msgid "Saber mais"
 msgstr "Saber mais"
 
+#: includes/class-admin-settings.php:686
 msgid "Chave OpenAI"
 msgstr "Chave OpenAI"
 
+#: includes/class-admin-settings.php:690
 msgid "Configurada"
 msgstr "Configurada"
 
+#: includes/class-admin-settings.php:695
 msgid ""
 "A chave e usada para gerar respostas do agente IA. Fica armazenada cifrada "
 "(AES-256-CBC) na base de dados do site e so e descifrada no momento da "
@@ -426,17 +559,21 @@ msgstr ""
 "(AES-256-CBC) na base de dados do site e só é descifrada no momento da "
 "chamada à OpenAI."
 
+#: includes/class-admin-settings.php:705
 msgid "OpenAI API Key"
 msgstr "OpenAI API Key"
 
+#: includes/class-admin-settings.php:722
 msgid "Substituir"
 msgstr "Substituir"
 
+#: includes/class-admin-settings.php:731
 msgid ""
 "Chave activa, cifrada AES-256-CBC. So as iniciais e finais sao mostradas."
 msgstr ""
 "Chave ativa, cifrada AES-256-CBC. Só as iniciais e finais são mostradas."
 
+#: includes/class-admin-settings.php:747
 msgid ""
 "Cola a nova chave e clica em \"Guardar Alteracoes\". Deixa em branco e "
 "cancela para manter a actual."
@@ -444,9 +581,11 @@ msgstr ""
 "Cola a nova chave e clica em \"Guardar Alterações\". Deixa em branco e "
 "cancela para manter a atual."
 
+#: includes/class-admin-settings.php:749
 msgid "Cancelar"
 msgstr "Cancelar"
 
+#: includes/class-admin-settings.php:754
 msgid ""
 "Remover a chave OpenAI? O agente deixara de responder ate configurares uma "
 "nova."
@@ -454,15 +593,19 @@ msgstr ""
 "Remover a chave OpenAI? O agente deixará de responder até configurares uma "
 "nova."
 
+#: includes/class-admin-settings.php:755
 msgid "Erro ao remover. Tenta novamente."
 msgstr "Erro ao remover. Tenta novamente."
 
+#: includes/class-admin-settings.php:782
 msgid "Obtem a tua chave em platform.openai.com/api-keys."
 msgstr "Obtém a tua chave em platform.openai.com/api-keys."
 
+#: includes/class-admin-settings.php:792
 msgid "Remover dados ao desinstalar"
 msgstr "Remover dados ao desinstalar"
 
+#: includes/class-admin-settings.php:795
 msgid ""
 "Por defeito, ao eliminar o plugin o WordPress apaga apenas os ficheiros — as "
 "tuas conversas, agentes e definicoes ficam guardados no caso de "
@@ -474,9 +617,11 @@ msgstr ""
 "reinstalares. Ativa a opção abaixo apenas se queres que TUDO seja eliminado "
 "na próxima desinstalação."
 
+#: includes/class-admin-settings.php:802
 msgid "Eliminar todos os dados ao desinstalar"
 msgstr "Eliminar todos os dados ao desinstalar"
 
+#: includes/class-admin-settings.php:804
 msgid ""
 "Inclui: tabela de conversas, agentes, todas as definicoes (growthai_*), "
 "transients e cron jobs. Irreversivel."
@@ -484,67 +629,77 @@ msgstr ""
 "Inclui: tabela de conversas, agentes, todas as definições (growthai_*), "
 "transients e cron jobs. Irreversível."
 
-msgid "Assistente IA"
-msgstr "Assistente IA"
-
-msgid "Como posso ajuda-lo hoje?"
-msgstr "Como posso ajudá-lo hoje?"
-
-msgid "Envie uma mensagem e farei o meu melhor para o ajudar!"
-msgstr "Envie uma mensagem e farei o meu melhor para o ajudar!"
-
+#: includes/class-admin-settings.php:833
 msgid "Icone do Botao"
 msgstr "Ícone do Botão"
 
+#: includes/class-admin-settings.php:839
 msgid "Escolher da galeria"
 msgstr "Escolher da galeria"
 
+#: includes/class-admin-settings.php:844
 msgid "Upload personalizado"
 msgstr "Upload personalizado"
 
+#: includes/class-admin-settings.php:855
 msgid "Selecionar Imagem"
 msgstr "Selecionar Imagem"
 
+#: includes/class-admin-settings.php:868
 msgid "Textos"
 msgstr "Textos"
 
+#: includes/class-admin-settings.php:870
 msgid "Titulo do Chat"
 msgstr "Título do Chat"
 
-msgid "Titulo de Boas-vindas"
-msgstr "Título de Boas-vindas"
+#: includes/class-admin-settings.php:875
+msgid "Balao de chamada (icone)"
+msgstr ""
 
-msgid "Titulo exibido quando o chat abre sem mensagens."
-msgstr "Título exibido quando o chat abre sem mensagens."
+#: includes/class-admin-settings.php:878
+msgid ""
+"Texto do balao que aparece junto ao icone do chat para chamar a atencao do "
+"visitante."
+msgstr ""
 
-msgid "Mensagem de Boas-vindas"
-msgstr "Mensagem de Boas-vindas"
+#: includes/class-admin-settings.php:881
+msgid "Mensagem inicial do chat"
+msgstr ""
 
-msgid "Texto abaixo do titulo de boas-vindas."
-msgstr "Texto abaixo do título de boas-vindas."
+#: includes/class-admin-settings.php:883
+msgid "Primeira mensagem mostrada quando o chat abre. Aceita varias linhas."
+msgstr ""
 
+#: includes/class-admin-settings.php:896 includes/class-admin-settings.php:969
 msgid "Preview"
 msgstr "Preview"
 
+#: includes/class-admin-settings.php:918
 msgid "Visitante"
 msgstr "Visitante"
 
+#: includes/class-admin-settings.php:921 includes/class-conversations.php:112
 msgid "Contacto humano pedido"
 msgstr "Contacto humano pedido"
 
 #. translators: %s: visitor name or email
+#: includes/class-admin-settings.php:923
 #, php-format
 msgid "%s pediu para falar com um humano."
 msgstr "%s pediu para falar com um humano."
 
+#: includes/class-admin-settings.php:927
 msgid "Novo lead recolhido"
 msgstr "Novo lead recolhido"
 
 #. translators: %s: visitor name or email
+#: includes/class-admin-settings.php:929
 #, php-format
 msgid "%s foi classificado como lead."
 msgstr "%s foi classificado como lead."
 
+#: includes/class-admin-settings.php:940 includes/class-frontend.php:163
 msgid ""
 "Este chat e operado por inteligencia artificial. Ao utilizar, aceita a nossa "
 "{policy_link}."
@@ -552,27 +707,35 @@ msgstr ""
 "Este chat é operado por inteligência artificial. Ao utilizar, aceita a nossa "
 "{policy_link}."
 
+#: includes/class-admin-settings.php:945
 msgid "Conformidade e Politica"
 msgstr "Conformidade e Política"
 
+#: includes/class-admin-settings.php:947
 msgid "Pagina de Politica de Uso de IA"
 msgstr "Página de Política de Uso de IA"
 
+#: includes/class-admin-settings.php:952
 msgid "-- Selecionar pagina --"
 msgstr "-- Selecionar página --"
 
+#: includes/class-admin-settings.php:955
 msgid "Pagina com a politica de uso de IA do site."
 msgstr "Página com a política de uso de IA do site."
 
+#: includes/class-admin-settings.php:958
 msgid "Texto de Conformidade UE"
 msgstr "Texto de Conformidade UE"
 
-msgid "Use {policy_link} onde deseja que o link para a politica aparaca."
-msgstr "Use {policy_link} onde deseja que o link para a política apareça."
+#: includes/class-admin-settings.php:963
+msgid "Use {policy_link} onde deseja que o link para a politica apareca."
+msgstr ""
 
+#: includes/class-admin-settings.php:995
 msgid "Registo de consentimento"
 msgstr "Registo de consentimento"
 
+#: includes/class-admin-settings.php:996
 msgid ""
 "Guarda a sua escolha (aceitar/recusar) para nao pedir o consentimento "
 "novamente em cada visita. Nao contem dados pessoais — apenas \"aceite\" ou "
@@ -582,9 +745,11 @@ msgstr ""
 "novamente em cada visita. Não contém dados pessoais — apenas \"aceite\" ou "
 "\"recusado\" e a data."
 
+#: includes/class-admin-settings.php:1003
 msgid "ID da sessão de chat"
 msgstr "ID da sessão de chat"
 
+#: includes/class-admin-settings.php:1004
 msgid ""
 "Identificador unico aleatorio atribuido ao seu browser. Permite o agente de "
 "IA continuar a mesma conversa entre paginas e carregamentos. Sem este cookie "
@@ -594,9 +759,11 @@ msgstr ""
 "IA continuar a mesma conversa entre páginas e carregamentos. Sem este cookie "
 "o chat não funciona."
 
+#: includes/class-admin-settings.php:1011
 msgid "Historico da conversa"
 msgstr "Histórico da conversa"
 
+#: includes/class-admin-settings.php:1012
 msgid ""
 "Guarda localmente as mensagens trocadas com o agente de IA para que ao "
 "recarregar a pagina o historico nao se perca. Fica apenas no seu browser."
@@ -604,9 +771,11 @@ msgstr ""
 "Guarda localmente as mensagens trocadas com o agente de IA para que ao "
 "recarregar a página o histórico não se perca. Fica apenas no seu browser."
 
+#: includes/class-admin-settings.php:1019
 msgid "Agente selecionado"
 msgstr "Agente selecionado"
 
+#: includes/class-admin-settings.php:1020
 msgid ""
 "Quando o site tem varios agentes, memoriza qual escolheu da ultima vez para "
 "retomar na mesma conversa."
@@ -614,6 +783,7 @@ msgstr ""
 "Quando o site tem vários agentes, memoriza qual escolheu da última vez para "
 "retomar na mesma conversa."
 
+#: includes/class-admin-settings.php:1030
 msgid ""
 "Utilizamos cookies essenciais para manter a sua conversa com o assistente de "
 "IA. Sem o seu consentimento, o chat nao funciona. Pode ver a lista detalhada "
@@ -623,18 +793,23 @@ msgstr ""
 "IA. Sem o seu consentimento, o chat não funciona. Pode ver a lista detalhada "
 "antes de aceitar."
 
+#: includes/class-admin-settings.php:1033
 msgid "Aceitar"
 msgstr "Aceitar"
 
+#: includes/class-admin-settings.php:1034
 msgid "Recusar"
 msgstr "Recusar"
 
+#: includes/class-admin-settings.php:1035 includes/class-frontend.php:293
 msgid "Ver cookies"
 msgstr "Ver cookies"
 
+#: includes/class-admin-settings.php:1045
 msgid "Cookies utilizados pelo plugin"
 msgstr "Cookies utilizados pelo plugin"
 
+#: includes/class-admin-settings.php:1047
 msgid ""
 "Lista completa do armazenamento que o Global AI Chat usa no browser do "
 "visitante. Esta lista e apresentada no banner de consentimento ao visitante."
@@ -642,30 +817,39 @@ msgstr ""
 "Lista completa do armazenamento que o Global AI Chat usa no browser do "
 "visitante. Esta lista é apresentada no banner de consentimento ao visitante."
 
+#: includes/class-admin-settings.php:1052 includes/class-conversations.php:94
 msgid "Nome"
 msgstr "Nome"
 
+#: includes/class-admin-settings.php:1053
 msgid "Local"
 msgstr "Local"
 
+#: includes/class-admin-settings.php:1054
 msgid "Duração"
 msgstr "Duração"
 
+#: includes/class-admin-settings.php:1055
 msgid "Finalidade"
 msgstr "Finalidade"
 
+#: includes/class-admin-settings.php:1056
 msgid "Descrição"
 msgstr "Descrição"
 
+#: includes/class-admin-settings.php:1065 includes/class-frontend.php:303
 msgid "Essencial"
 msgstr "Essencial"
 
+#: includes/class-admin-settings.php:1065 includes/class-frontend.php:304
 msgid "Funcional"
 msgstr "Funcional"
 
+#: includes/class-admin-settings.php:1077
 msgid "Banner de consentimento no site"
 msgstr "Banner de consentimento no site"
 
+#: includes/class-admin-settings.php:1079
 msgid ""
 "Ativa quando o site nao tem um sistema RGPD proprio. O banner e mostrado "
 "antes do chat gravar qualquer cookie. Se o visitante recusar, o agente de IA "
@@ -675,54 +859,72 @@ msgstr ""
 "antes do chat gravar qualquer cookie. Se o visitante recusar, o agente de IA "
 "não funciona e nada é gravado no browser."
 
+#: includes/class-admin-settings.php:1087
 msgid "Mostrar banner de consentimento"
 msgstr "Mostrar banner de consentimento"
 
+#: includes/class-admin-settings.php:1091
 msgid "Texto do banner"
 msgstr "Texto do banner"
 
+#: includes/class-admin-settings.php:1093
 msgid "HTML basico permitido (strong, em, a, br)."
 msgstr "HTML básico permitido (strong, em, a, br)."
 
+#: includes/class-admin-settings.php:1098
 msgid "Cor de fundo"
 msgstr "Cor de fundo"
 
+#: includes/class-admin-settings.php:1102
 msgid "Cor do texto"
 msgstr "Cor do texto"
 
+#: includes/class-admin-settings.php:1109
 msgid "Texto do botão Aceitar"
 msgstr "Texto do botão Aceitar"
 
+#: includes/class-admin-settings.php:1113
 msgid "Texto do botão Recusar"
 msgstr "Texto do botão Recusar"
 
+#: includes/class-admin-settings.php:1117
 msgid "Texto do botão Ver Cookies"
 msgstr "Texto do botão Ver Cookies"
 
+#: includes/class-admin-settings.php:1124
 msgid "Posição vertical"
 msgstr "Posição vertical"
 
+#: includes/class-admin-settings.php:1126
 msgid "Topo"
 msgstr "Topo"
 
+#: includes/class-admin-settings.php:1127
+#: includes/class-admin-settings.php:1135
 msgid "Centro"
 msgstr "Centro"
 
+#: includes/class-admin-settings.php:1128
 msgid "Baixo"
 msgstr "Baixo"
 
+#: includes/class-admin-settings.php:1132
 msgid "Posição horizontal"
 msgstr "Posição horizontal"
 
+#: includes/class-admin-settings.php:1134
 msgid "Esquerda"
 msgstr "Esquerda"
 
+#: includes/class-admin-settings.php:1136
 msgid "Direita"
 msgstr "Direita"
 
+#: includes/class-admin-settings.php:1142
 msgid "Largura do banner"
 msgstr "Largura do banner"
 
+#: includes/class-admin-settings.php:1156
 msgid ""
 "Em px define a largura máxima; em % é relativo à largura do ecrã. Ex: 820px "
 "(default), 100% para ocupar toda a largura."
@@ -730,12 +932,15 @@ msgstr ""
 "Em px define a largura máxima; em % é relativo à largura do ecrã. Ex: 820px "
 "(default), 100% para ocupar toda a largura."
 
+#: includes/class-admin-settings.php:1161
 msgid "Preview do banner"
 msgstr "Preview do banner"
 
+#: includes/class-admin-settings.php:1174
 msgid "Conformidade RGPD"
 msgstr "Conformidade RGPD"
 
+#: includes/class-admin-settings.php:1177
 msgid ""
 "Se o banner estiver desligado (toggle acima), assume-se que o site ja tem um "
 "mecanismo de consentimento proprio — nesse caso o plugin ira respeitar uma "
@@ -747,6 +952,7 @@ msgstr ""
 "destas convenções: cookieyes, complianz, cookie-law-info ou um cookie "
 "genérico \"cookie_consent=accepted\"."
 
+#: includes/class-admin-settings.php:1178
 msgid ""
 "Se o banner estiver ligado, o chat so grava qualquer cookie/localStorage "
 "depois do visitante clicar em Aceitar."
@@ -754,6 +960,7 @@ msgstr ""
 "Se o banner estiver ligado, o chat só grava qualquer cookie/localStorage "
 "depois do visitante clicar em Aceitar."
 
+#: includes/class-admin-settings.php:1179
 msgid ""
 "Se o visitante recusar, aparece uma mensagem no lugar do chat a explicar que "
 "sem consentimento o agente de IA nao pode funcionar."
@@ -761,6 +968,7 @@ msgstr ""
 "Se o visitante recusar, aparece uma mensagem no lugar do chat a explicar que "
 "sem consentimento o agente de IA não pode funcionar."
 
+#: includes/class-admin-settings.php:1180
 msgid ""
 "O registo da escolha (aceite/recusado) e guardado localmente durante 12 "
 "meses para nao pedir novamente em cada visita."
@@ -768,59 +976,78 @@ msgstr ""
 "O registo da escolha (aceite/recusado) é guardado localmente durante 12 "
 "meses para não pedir novamente em cada visita."
 
+#: includes/class-admin-settings.php:1195
 msgid "Nenhum ficheiro recebido."
 msgstr "Nenhum ficheiro recebido."
 
+#: includes/class-admin-settings.php:1208
 msgid "Erro a receber o ficheiro."
 msgstr "Erro a receber o ficheiro."
 
+#: includes/class-admin-settings.php:1213
 msgid "Ficheiro invalido."
 msgstr "Ficheiro inválido."
 
+#: includes/class-admin-settings.php:1217
 msgid "Ficheiro demasiado grande. Maximo 20MB."
 msgstr "Ficheiro demasiado grande. Máximo 20MB."
 
+#: includes/class-admin-settings.php:1231
 msgid "Tipo de ficheiro nao suportado. Use PDF, DOCX ou TXT."
 msgstr "Tipo de ficheiro não suportado. Use PDF, DOCX ou TXT."
 
+#: includes/class-admin-settings.php:1240 includes/class-vector-store.php:34
+#: includes/class-vector-store.php:127
 msgid "Configura a tua chave OpenAI em Geral antes de carregar documentos."
 msgstr "Configura a tua chave OpenAI em Geral antes de carregar documentos."
 
+#: includes/class-admin-settings.php:1272
 msgid "ID do ficheiro nao fornecido."
 msgstr "ID do ficheiro não fornecido."
 
+#: includes/class-admin-settings.php:1279
 msgid "Vector store indisponivel."
 msgstr "Vector store indisponível."
 
+#: includes/class-admin-settings.php:1299
 msgid "Erro ao remover."
 msgstr "Erro ao remover."
 
+#: includes/class-agent.php:184
 msgid "Agente Principal"
 msgstr "Agente Principal"
 
+#: includes/class-api-handler.php:77
 msgid "A mensagem nao pode estar vazia."
 msgstr "A mensagem não pode estar vazia."
 
+#: includes/class-api-handler.php:100
 msgid "Nenhum agente configurado."
 msgstr "Nenhum agente configurado."
 
+#: includes/class-api-handler.php:156
 msgid "Este agente esta desativado."
 msgstr "Este agente está desativado."
 
+#: includes/class-api-handler.php:169
 msgid "Configure a chave OpenAI em Definicoes → Geral."
 msgstr "Configure a chave OpenAI em Definições → Geral."
 
+#: includes/class-api-handler.php:264
 msgid "Erro ao comunicar com a IA. Tente novamente."
 msgstr "Erro ao comunicar com a IA. Tente novamente."
 
+#: includes/class-api-handler.php:275
 msgid "A chave OpenAI foi recusada. Verifica em Definicoes → Geral."
 msgstr "A chave OpenAI foi recusada. Verifica em Definições → Geral."
 
+#: includes/class-api-handler.php:283 includes/class-api-handler.php:303
 msgid ""
 "De momento o assistente nao esta disponivel. Tente novamente mais tarde."
 msgstr ""
 "De momento o assistente não está disponível. Tente novamente mais tarde."
 
+#: includes/class-api-handler.php:301
 msgid ""
 "O assistente esta temporariamente indisponivel. O administrador foi "
 "notificado."
@@ -828,15 +1055,18 @@ msgstr ""
 "O assistente está temporariamente indisponível. O administrador foi "
 "notificado."
 
+#: includes/class-api-handler.php:302
 msgid "O assistente esta temporariamente indisponivel. Tente mais tarde."
 msgstr "O assistente está temporariamente indisponível. Tente mais tarde."
 
+#: includes/class-api-handler.php:314
 msgid ""
 "O assistente esta temporariamente indisponivel. Tente novamente em instantes."
 msgstr ""
 "O assistente está temporariamente indisponível. Tente novamente em instantes."
 
 #. translators: %s: comma-separated list of required field keys
+#: includes/class-api-handler.php:380
 #, php-format
 msgid ""
 "Faltam informacoes obrigatorias antes de agendar: %s. Pede-as ao visitante e "
@@ -846,155 +1076,297 @@ msgstr ""
 "guarda-as com save_lead_info antes de tentar agendar."
 
 #. translators: %s: unknown function name returned by the model
+#: includes/class-api-handler.php:393 includes/class-conversations.php:917
 #, php-format
 msgid "Funcao desconhecida: %s"
 msgstr "Função desconhecida: %s"
 
+#: includes/class-api-handler.php:433
 msgid "A IA nao gerou uma resposta. Tente novamente."
 msgstr "A IA não gerou uma resposta. Tente novamente."
 
+#: includes/class-api-key.php:105
 msgid "Chave OpenAI invalida."
 msgstr "Chave OpenAI inválida."
 
+#: includes/class-beaver-module.php:28 includes/class-wpbakery-element.php:37
+#: includes/class-wpbakery-element.php:45 includes/divi/module-chat.php:26
+#: includes/elementor/widget-chat.php:39
 msgid "Agente de IA"
 msgstr "Agente de IA"
 
+#: includes/class-beaver-module.php:35 includes/class-wpbakery-element.php:33
+#: includes/divi/module-chat.php:41 includes/elementor/widget-chat.php:44
 msgid "Largura"
 msgstr "Largura"
 
+#: includes/class-beaver-module.php:38
 msgid "Aceita %, px, vw."
 msgstr "Aceita %, px, vw."
 
+#: includes/class-beaver-module.php:42 includes/class-wpbakery-element.php:41
+#: includes/divi/module-chat.php:48 includes/elementor/widget-chat.php:52
 msgid "Altura"
 msgstr "Altura"
 
+#: includes/class-beaver-module.php:45
 msgid "Aceita px, vh."
 msgstr "Aceita px, vh."
 
+#: includes/class-beaver-module.php:52 includes/class-wpbakery-element.php:52
+#: includes/class-wpbakery-element.php:58
+#: includes/class-wpbakery-element.php:64 includes/divi/module-chat.php:32
+#: includes/elementor/widget-chat.php:63
 msgid "Cores"
 msgstr "Cores"
 
+#: includes/class-beaver-module.php:55
 msgid "Personalizacao"
 msgstr "Personalização"
 
+#: includes/class-beaver-module.php:59 includes/class-wpbakery-element.php:49
+#: includes/divi/module-chat.php:55 includes/elementor/widget-chat.php:74
 msgid "Cor principal (header e botao)"
 msgstr "Cor principal (header e botão)"
 
+#: includes/class-beaver-module.php:63 includes/class-wpbakery-element.php:51
+#: includes/divi/module-chat.php:59
 msgid "Deixe vazio para usar as cores do agente."
 msgstr "Deixe vazio para usar as cores do agente."
 
+#: includes/class-beaver-module.php:67 includes/class-wpbakery-element.php:56
+#: includes/divi/module-chat.php:62 includes/elementor/widget-chat.php:83
 msgid "Cor do balao do utilizador"
 msgstr "Cor do balão do utilizador"
 
+#: includes/class-beaver-module.php:74 includes/class-wpbakery-element.php:62
+#: includes/divi/module-chat.php:68 includes/elementor/widget-chat.php:91
 msgid "Cor de fundo do chat"
 msgstr "Cor de fundo do chat"
 
+#: includes/class-conversations.php:95
 msgid "Email"
 msgstr "Email"
 
+#: includes/class-conversations.php:96
 msgid "Telefone"
 msgstr "Telefone"
 
+#: includes/class-conversations.php:97
 msgid "Nome da Empresa"
 msgstr "Nome da Empresa"
 
+#: includes/class-conversations.php:105
 msgid "Quando todas as informacoes forem recolhidas"
 msgstr "Quando todas as informações forem recolhidas"
 
+#: includes/class-conversations.php:110
 msgid "Lead recolhido"
 msgstr "Lead recolhido"
 
+#: includes/class-conversations.php:111
 msgid "Reuniao agendada"
 msgstr "Reunião agendada"
 
+#: includes/class-conversations.php:560
 msgid "Nenhuma informacao valida fornecida."
 msgstr "Nenhuma informação válida fornecida."
 
+#: includes/class-conversations.php:673
 msgid "Pedido de contacto humano registado."
 msgstr "Pedido de contacto humano registado."
 
+#: includes/class-conversations.php:880
 msgid "Sessao nao identificada."
 msgstr "Sessão não identificada."
 
+#: includes/class-conversations.php:909
 msgid "reason_key obrigatorio."
 msgstr "reason_key obrigatório."
 
+#: includes/class-conversations.php:1136 includes/class-conversations.php:1137
+#: includes/class-conversations.php:1185 includes/class-conversations.php:1193
 msgid "Conversas"
 msgstr "Conversas"
 
+#: includes/class-conversations.php:1200
 msgid "Ainda nao existem conversas."
 msgstr "Ainda não existem conversas."
 
+#: includes/class-conversations.php:1206
 msgid "Visitante anónimo"
 msgstr "Visitante anónimo"
 
+#: includes/class-conversations.php:1235
 msgid "atras"
 msgstr "atrás"
 
+#: includes/class-conversations.php:1237
 msgid "Atendimento ativo"
 msgstr "Atendimento ativo"
 
+#: includes/class-conversations.php:1239
 msgid "Pediu humano"
 msgstr "Pediu humano"
 
+#: includes/class-conversations.php:1242
 msgid "Nao lida"
 msgstr "Não lida"
 
+#: includes/class-conversations.php:1252
 msgid "Anterior"
 msgstr "Anterior"
 
 #. translators: 1: current page number, 2: total page count
+#: includes/class-conversations.php:1257
 #, php-format
 msgid "Pagina %1$d de %2$d"
 msgstr "Página %1$d de %2$d"
 
+#: includes/class-conversations.php:1261
 msgid "Seguinte"
 msgstr "Seguinte"
 
+#: includes/class-conversations.php:1271
 msgid "Selecione uma conversa para ver as mensagens."
 msgstr "Selecione uma conversa para ver as mensagens."
 
+#: includes/class-conversations.php:1353
 msgid "Conversa nao encontrada."
 msgstr "Conversa não encontrada."
 
+#: includes/class-conversations.php:1424
 msgid "Conversa eliminada."
 msgstr "Conversa eliminada."
 
+#: includes/class-conversations.php:1426
 msgid "Erro ao eliminar."
 msgstr "Erro ao eliminar."
 
+#: includes/class-frontend.php:286
+msgid "Como podemos ajudar?"
+msgstr ""
+
+#: includes/class-frontend.php:287
+msgid "Escolha um assistente para iniciar a conversa."
+msgstr ""
+
+#: includes/class-frontend.php:288
+msgid "Escreva a sua mensagem..."
+msgstr ""
+
+#: includes/class-frontend.php:289
+msgid "O atendente encerrou. A IA esta de volta."
+msgstr ""
+
+#: includes/class-frontend.php:290
+msgid "Erro ao processar a mensagem. Tente novamente."
+msgstr ""
+
+#: includes/class-frontend.php:291
+msgid "Erro de conexao. Verifique a sua internet e tente novamente."
+msgstr ""
+
+#: includes/class-frontend.php:292
+msgid "Consentimento de cookies"
+msgstr ""
+
+#: includes/class-frontend.php:294
+msgid "Fechar"
+msgstr ""
+
+#: includes/class-frontend.php:295
+msgid "Abrir chat"
+msgstr "Abrir chat"
+
+#: includes/class-frontend.php:296
+msgid "Fechar chat"
+msgstr "Fechar chat"
+
+#: includes/class-frontend.php:297
+msgid "Nova conversa"
+msgstr "Nova conversa"
+
+#: includes/class-frontend.php:298
+msgid "Trocar agente"
+msgstr "Trocar agente"
+
+#: includes/class-frontend.php:299
+msgid "Enviar"
+msgstr "Enviar"
+
+#: includes/class-frontend.php:300
+msgid "Atendente"
+msgstr "Atendente"
+
+#: includes/class-frontend.php:301
+msgid "Cookies utilizados pelo chat"
+msgstr ""
+
+#: includes/class-frontend.php:302
+msgid ""
+"Lista completa dos itens que o chat guarda no seu navegador e para que "
+"servem."
+msgstr ""
+
+#: includes/class-live-chat.php:106
 msgid "session_id obrigatorio."
 msgstr "session_id obrigatório."
 
+#: includes/class-vector-store.php:94
 msgid "Falha ao criar Vector Store na OpenAI."
 msgstr "Falha ao criar Vector Store na OpenAI."
 
+#: includes/class-vector-store.php:160
 msgid "Falha ao obter ID do ficheiro na OpenAI."
 msgstr "Falha ao obter ID do ficheiro na OpenAI."
 
+#: includes/class-wpbakery-element.php:36 includes/divi/module-chat.php:45
+#: includes/elementor/widget-chat.php:48
 msgid "Aceita %, px, vw. Exemplo: 70%, 600px."
 msgstr "Aceita %, px, vw. Exemplo: 70%, 600px."
 
+#: includes/class-wpbakery-element.php:44 includes/divi/module-chat.php:52
+#: includes/elementor/widget-chat.php:56
 msgid "Aceita px, vh. Exemplo: 600px, 80vh."
 msgstr "Aceita px, vh. Exemplo: 600px, 80vh."
 
+#: includes/divi/module-chat.php:27
 msgid "Dimensoes"
 msgstr "Dimensões"
 
+#: includes/elementor/widget-chat.php:69
 msgid "Deixe vazio para usar as cores configuradas no agente."
 msgstr "Deixe vazio para usar as cores configuradas no agente."
 
+#: includes/elementor/widget-chat.php:99
 msgid "Cor do texto da IA"
 msgstr "Cor do texto da IA"
 
+#: includes/elementor/widget-chat.php:110
 msgid "Layout"
 msgstr "Layout"
 
+#: includes/elementor/widget-chat.php:115
 msgid "Arredondamento"
 msgstr "Arredondamento"
 
+#: includes/elementor/widget-chat.php:137
 msgid "Chat ainda nao configurado — configura a tua chave OpenAI em Geral."
 msgstr "Chat ainda não configurado — configura a tua chave OpenAI em Geral."
 
+#: includes/elementor/widget-chat.php:169
 msgid "Agente padrao"
 msgstr "Agente padrão"
+
+#~ msgid "Titulo de Boas-vindas"
+#~ msgstr "Título de Boas-vindas"
+
+#~ msgid "Titulo exibido quando o chat abre sem mensagens."
+#~ msgstr "Título exibido quando o chat abre sem mensagens."
+
+#~ msgid "Mensagem de Boas-vindas"
+#~ msgstr "Mensagem de Boas-vindas"
+
+#~ msgid "Texto abaixo do titulo de boas-vindas."
+#~ msgstr "Texto abaixo do título de boas-vindas."

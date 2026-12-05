@@ -2,9 +2,9 @@
 Contributors: thiagoqvaz, globalai
 Tags: chatbot, ai, openai, assistant, chat
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.6.17
+Stable tag: 3.6.18
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,6 +124,17 @@ Implications:
 6. Pro mobile app — per-site push notifications and attendant settings.
 
 == Changelog ==
+
+= 3.6.18 =
+* Tested up to WordPress 7.1. Country flags no longer depend on the mbstring
+  extension.
+* Translations: the remaining built-in widget texts (agent picker, message
+  placeholder, error messages, cookie list, default title and welcome text,
+  button labels and tooltips, the attendant label)
+  now follow the site language instead of always showing Portuguese.
+* Fix: on sites with a page cache (LiteSpeed, Varnish, CDN) the visitor could
+  stop receiving the attendant's live replies, because the live-chat poll was
+  being cached. The poll is now marked as never cacheable.
 
 = 3.6.17 =
 * Translations: the admin and widget now follow the site language — Portuguese
